@@ -5,36 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>RSVP &#8212; Paul &amp; Marj</title>
   <meta name="theme-color" content="#14307a" />
-
+  <link rel="preload" href="/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
+    /* Pinyon Script, served from this site so the couple names always use it */
+    @font-face {
+      font-family: 'Pinyon Script';
+      font-style: normal; font-weight: 400; font-display: block;
+      src: url('/fonts/pinyon-script-latin-400-normal.woff2') format('woff2'),
+           url('/fonts/pinyon-script-latin-400-normal.woff') format('woff');
+    }
     :root {
-      /* Elegant & Classy — burgundy & royal blue */
-      --burgundy:        #6e1426;
-      --burgundy-deep:   #4a0a17;
-      --burgundy-dark:   #3a0610;
-      --burgundy-soft:   #8b2a3e;
-      --wine-mist:       rgba(110, 20, 38, 0.08);
-      --royal:           #1d3f9a;
-      --royal-deep:      #14307a;
-      --royal-dark:      #0c1d4f;
-      --royal-soft:      #3d5fb8;
-      --ivory:           #fffdf8;
-      --ivory-warm:      #f8f1e6;
-      --ivory-deep:      #efe3d2;
-      --linen:           #e6d6c0;
-      --champagne:       #c9a978;
-      --champagne-light: #e8d6b4;
-      --dusty-rose:      #c48590;
-      --ink:             #4a0a17;
-      --ink-muted:       #7a4650;
-      --ink-subtle:      #a6848a;
-      --line:            rgba(110, 20, 38, 0.22);
-      --line-soft:       rgba(110, 20, 38, 0.12);
-      --ease-luxe:       cubic-bezier(0.16, 1, 0.3, 1);
+      /* Elegant & Classy — burgundy & royal blue — Paul & Marj */
+      --royal-dark: #0C1D4F;
+      --royal-deep: #14307A;
+      --royal:      #1D3F9A;
+      --royal-soft: #3D5FB8;
+      --royal-mist: #DCE4F7;
+      --wine-deep:  #3B0A14;
+      --wine:       #5A1220;
+      --wine-soft:  #6E1A2A;
+      --champ:      #E6CFA4;
+      --champ-deep: #C4A170;
+      --champ-soft: #F5E9D3;
+
+      --ivory:  #FBF6EC;
+      --cream:  #FBF5EA;
+
+      --text-dark:  #4A1620;
+      --text-mid:   #6B2A33;
+
+      /* Light text — used on the burgundy card surface */
+      --text-light:       #FBF1E4;
+      --text-light-soft:  rgba(251,241,228,0.88);
+      --text-light-muted: rgba(251,241,228,0.58);
+
+      --border:       rgba(196,161,112,0.34);
+      --border-light: rgba(230,207,164,0.36);
+
+      --shadow-card: 0 34px 84px rgba(35,4,10,0.45), 0 10px 28px rgba(196,161,112,0.14);
+      --transition:  0.28s cubic-bezier(0.4,0,0.2,1);
+      --radius-outer: 30px;
+      --radius-mid:   27px;
+      --radius-inner: 24px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,544 +57,614 @@
 
     body {
       min-height: 100vh;
-      font-family: 'Montserrat', sans-serif;
-      color: var(--ink);
-      background-color: var(--ivory-warm);
-      /* plain ivory with a faint royal blue & burgundy vignette */
+      font-family: 'Jost', sans-serif;
+      background-color: #0C1D4F;
       background-image:
-        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 253, 248, 0.9) 0%, transparent 70%),
-        radial-gradient(circle at 0% 100%, rgba(29, 63, 154, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 100% 100%, rgba(110, 20, 38, 0.10) 0%, transparent 45%);
-      background-attachment: fixed;
-      display: flex; flex-direction: column; align-items: center;
-      justify-content: flex-start; padding: 56px 20px 72px;
-      overflow-x: hidden; position: relative;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+        radial-gradient(ellipse 120% 50% at 50% 0%,   rgba(93,128,214,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 70% at 0% 100%,   rgba(196,161,112,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 65% at 100% 40%,  rgba(110,26,42,0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #14307A 0%, #0C1D4F 45%, #0F2462 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 72px;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    /* ================= CARD ================= */
+    .bg-glow { position: fixed; pointer-events: none; z-index: 0; border-radius: 50%; }
+    .bg-glow-1 {
+      width: 680px; height: 680px; top: -260px; right: -200px;
+      background: radial-gradient(circle, rgba(230,207,164,0.14) 0%, transparent 66%);
+      animation: gDrift 20s ease-in-out infinite alternate;
+    }
+    .bg-glow-2 {
+      width: 540px; height: 540px; bottom: -190px; left: -170px;
+      background: radial-gradient(circle, rgba(110,26,42,0.30) 0%, transparent 66%);
+      animation: gDrift 26s ease-in-out infinite alternate; animation-delay: -12s;
+    }
+    .bg-glow-3 {
+      width: 420px; height: 420px; top: 42%; right: -140px;
+      background: radial-gradient(circle, rgba(245,233,211,0.10) 0%, transparent 66%);
+      animation: gDrift 16s ease-in-out infinite alternate; animation-delay: -6s;
+    }
+    @keyframes gDrift {
+      from { transform: scale(1) translate(0,0); }
+      to   { transform: scale(1.07) translate(-15px,18px); }
+    }
+
+    /* ================================================================
+       CARD — rounded rectangle
+    ================================================================ */
     .card-wrap {
-      width: 100%; max-width: 580px;
-      position: relative; z-index: 2;
-      animation: cardEntrance 1.2s var(--ease-luxe) both;
-    }
-    @keyframes cardEntrance {
-      0% { opacity: 0; transform: translateY(30px); }
-      100% { opacity: 1; transform: none; }
-    }
-
-    .card-outer-frame {
-      position: relative; padding: 1px; border-radius: 26px;
-      background: linear-gradient(to bottom, #d9c29c 0%, #1d3f9a 35%, #6e1426 70%, #d9c29c 100%);
-      box-shadow:
-        0 34px 80px -30px rgba(12, 29, 79, 0.45),
-        0 0 0 7px rgba(255, 253, 248, 0.55);
-    }
-
-    /* ================= CARD HEADER (royal blue, framed in champagne, burgundy band) ================= */
-    .invite-banner {
       position: relative; z-index: 3;
-      container-type: inline-size;
-      background:
-        radial-gradient(ellipse 75% 60% at 50% 40%, rgba(93, 128, 214, 0.35) 0%, transparent 70%),
-        linear-gradient(160deg, var(--royal-dark) 0%, var(--royal) 50%, var(--royal-dark) 100%);
-      border-radius: 25px 25px 0 0;
-      border-bottom: 4px solid var(--burgundy);
-      overflow: hidden;
+      width: 100%; max-width: 600px;
+      animation: cardRise 1.1s cubic-bezier(0.22,1,0.36,1) both;
     }
-    .invite-banner::before, .invite-banner::after {
-      content: ""; position: absolute; pointer-events: none; z-index: 1;
-    }
-    .invite-banner::before { inset: 4cqw; border: 1px solid rgba(232, 214, 180, 0.75); border-radius: 18px 18px 4px 4px; }
-    .invite-banner::after  { inset: 5.4cqw; border: 1px solid rgba(232, 214, 180, 0.35); border-radius: 14px 14px 3px 3px; }
-    .invite-corner {
-      position: absolute; width: 9cqw; height: 9cqw; z-index: 2; pointer-events: none;
-    }
-    .invite-corner.tl { top: 3.55cqw; left: 3.55cqw; }
-    .invite-corner.tr { top: 3.55cqw; right: 3.55cqw; transform: scaleX(-1); }
-    .invite-corner.bl { bottom: 3.55cqw; left: 3.55cqw; transform: scaleY(-1); }
-    .invite-corner.br { bottom: 3.55cqw; right: 3.55cqw; transform: scale(-1, -1); }
-    .invite-text {
-      position: relative; z-index: 3;
-      padding: 11cqw 8cqw 10cqw;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; color: #ffffff;
-    }
-    .invite-crest {
-      display: block; width: 11cqw; height: auto; margin: 0 auto 2.4cqw;
-    }
-    .invite-crest circle { stroke: #e8d6b4; fill: none; }
-    .invite-eyebrow {
-      font-family: 'Cinzel', serif; font-weight: 600;
-      font-size: 2.6cqw; letter-spacing: 0.34em; text-indent: 0.34em;
-      text-transform: uppercase; color: #e8d6b4;
-      margin-bottom: 1.6cqw;
-    }
-    .invite-couple { display: flex; flex-direction: column; align-items: center; }
-    .invite-couple-line {
-      font-family: 'Pinyon Script', cursive; font-weight: 400;
-      font-size: 12cqw; line-height: 1;
-      color: #ffffff; white-space: nowrap;
-      padding: 0.08em 0.3em 0.14em;
-    }
-    /* tight spacing between the names and the ampersand */
-    .invite-couple-line.invite-amp {
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: 7.5cqw; line-height: 1; font-weight: 500;
-      color: #e8d6b4; margin: -2.2cqw 0 -2.6cqw; padding: 0;
-    }
-    .invite-date {
-      display: inline-flex; align-items: center; gap: 1.6cqw;
-      font-family: 'Cinzel', serif; font-weight: 600;
-      font-size: 2.8cqw; letter-spacing: 0.24em; text-indent: 0.24em;
-      text-transform: uppercase; color: #e8d6b4;
-      margin-top: 2.6cqw; white-space: nowrap;
-    }
-    .invite-date::before, .invite-date::after {
-      content: ""; width: 4cqw; height: 1px; background: #e8d6b4;
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(46px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ================= STATIONERY ================= */
+    .card-f1 {
+      padding: 3px;
+      border-radius: var(--radius-outer);
+      background: linear-gradient(145deg, var(--champ-deep), var(--royal), var(--champ), var(--wine), var(--champ-deep));
+      box-shadow: var(--shadow-card),
+        0 0 0 6px  rgba(6,14,40,0.25),
+        0 0 0 10px rgba(196,161,112,0.08);
+    }
+    .card-f2 { padding: 2px; border-radius: var(--radius-mid); background: var(--wine-deep); }
+
+    /* CARD SURFACE — deep burgundy */
     .card {
-      background: linear-gradient(180deg, var(--ivory) 0%, #fcf7ef 100%);
-      border-radius: 0 0 25px 25px;
-      position: relative; overflow: hidden; color: var(--ink);
+      background: linear-gradient(165deg, var(--wine-deep) 0%, var(--wine) 55%, var(--wine-deep) 100%);
+      overflow: hidden; position: relative;
+      border-radius: var(--radius-inner);
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.73' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
     }
     .card::after {
-      content: ""; position: absolute; inset: 12px;
-      border: 1px solid var(--line); border-radius: 17px;
-      pointer-events: none; z-index: 1;
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 25% 15%, rgba(230,207,164,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 55% at 80% 85%, rgba(230,207,164,0.07) 0%, transparent 60%);
     }
 
-    .heart-rule {
-      display: flex; align-items: center; justify-content: center;
-      gap: 12px; margin: 0 auto 16px;
-    }
-    .heart-rule span { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--champagne), transparent); }
-    .rule-floret { width: 30px; height: 20px; flex-shrink: 0; }
-    .beat-heart {
-      font-style: normal; display: inline-block; line-height: 1;
-      color: var(--burgundy); font-size: 14px;
-      animation: heartbeat 1.6s ease-in-out infinite; transform-origin: center;
-    }
-    @keyframes heartbeat {
-      0%, 45%, 100% { transform: scale(1); }
-      12% { transform: scale(1.28); } 22% { transform: scale(0.95); } 32% { transform: scale(1.18); }
+    .card-ib1 { position: absolute; inset: 11px; border: 1px solid var(--border-light); border-radius: calc(var(--radius-inner) - 11px); pointer-events: none; z-index: 1; }
+
+    .card > *:not(.card-ib1) { position: relative; z-index: 2; }
+
+    .card-accent-stripe {
+      height: 5px;
+      background: linear-gradient(90deg,
+        var(--champ-deep) 0%, var(--champ) 25%,
+        var(--champ-soft) 50%, var(--champ) 75%,
+        var(--champ-deep) 100%);
+      position: relative; z-index: 3;
     }
 
-    .card-header { padding: 44px 50px 14px; text-align: center; position: relative; z-index: 2; }
+    /* ================================================================
+       HEADER
+    ================================================================ */
+    .card-header {
+      background: transparent;
+      padding: 46px 56px 36px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      border-bottom: 2px solid var(--champ-deep);
+    }
+    .card-header > * { position: relative; z-index: 1; }
+
+    .header-eyebrow {
+      font-family: 'Jost', sans-serif; font-size: clamp(12px, 2.6vw, 14px); font-weight: 500;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: var(--champ);
+      text-transform: uppercase; margin-bottom: 16px; opacity: 0.95;
+    }
+
+    /* Couple names — one line, tight spacing, moderate size */
+    /* Stacked names — tight spacing, moderate size */
+    .couple-stack { display: flex; flex-direction: column; align-items: center; }
+    .couple-name {
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
+      font-size: clamp(44px, 10vw, 62px);
+      color: var(--champ);
+      line-height: 1.05; display: block;
+      padding: 0 0.12em;
+      text-shadow: 0 2px 14px rgba(35,4,10,0.5);
+    }
+    .couple-amp {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(34px, 7.6vw, 46px);
+      color: var(--champ-soft);
+      line-height: 0.9; display: block;
+      margin: -0.06em 0;
+    }
+    .header-lead {
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
+      font-size: clamp(15px, 2.8vw, 18px); color: var(--text-light-soft);
+      letter-spacing: 0.03em; margin-top: 6px;
+    }
+    .nw { white-space: nowrap; }
+    @media (max-width: 540px) { .dot-sep { display: none; } .wedding-date .nw { display: block; } }
+    .event-venue-unused {
+      font-family: 'Jost', sans-serif; font-size: clamp(10px, 2vw, 12px); font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase; color: var(--champ);
+      margin-top: 6px;
+    }
+    .wedding-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 3.2vw, 22px);
+      font-style: italic; font-weight: 400;
+      color: var(--text-light-soft); letter-spacing: 0.1em;
+      margin: 12px 0 4px;
+    }
+
+    .names-rule {
+      display: flex; align-items: center; gap: 10px;
+      margin: 20px 0 16px;
+    }
+    .names-rule-line-l { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--champ-deep), var(--champ)); }
+    .names-rule-line-r { flex: 1; height: 1px; background: linear-gradient(90deg, var(--champ), var(--champ-deep), transparent); }
+    .names-rule-flower  { font-size: 12px; color: var(--champ); flex-shrink: 0; opacity: 0.95; }
+    .names-rule-dot     { width: 3px; height: 3px; border-radius: 50%; background: var(--champ-deep); flex-shrink: 0; }
+
     .header-title {
-      font-family: 'Cinzel', serif; font-size: 26px; font-weight: 600;
-      letter-spacing: 0.42em; text-indent: 0.42em;
-      color: var(--burgundy); display: block; margin-bottom: 12px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(19px, 4.2vw, 28px); font-weight: 400;
+      letter-spacing: 0.52em; color: var(--champ);
+      display: block; margin-bottom: 0; text-indent: 0.52em;
+      position: relative;
+    }
+    .header-title::after {
+      content: ''; display: block; width: 46px; height: 1px;
+      margin: 10px auto 0;
+      background: linear-gradient(90deg, transparent, var(--champ-deep) 30%, var(--champ) 50%, var(--champ-deep) 70%, transparent);
+      text-indent: 0;
     }
     .header-subtitle {
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: 17.5px; color: var(--ink-muted); line-height: 1.7;
-      max-width: 390px; margin: 0 auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(15px, 2.8vw, 20px); font-style: italic; font-weight: 300;
+      color: var(--text-light-soft); letter-spacing: 0.04em;
     }
 
-    /* ================= FORM ================= */
-    .form-body { padding: 24px 50px 0; position: relative; z-index: 2; }
-    .field-group { margin-bottom: 26px; }
+    /* TAGLINE — champagne */
+    .tagline-band {
+      padding: 18px 56px;
+      background: linear-gradient(135deg, var(--royal-dark), var(--royal) 55%, var(--royal-deep) 100%);
+      border-bottom: 1px solid var(--champ-deep);
+      text-align: center;
+    }
+    .tagline-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 3vw, 21px); font-style: italic; font-weight: 300;
+      color: var(--text-light-soft); line-height: 1.68;
+    }
+    .tagline-text strong { font-style: normal; font-weight: 600; color: var(--champ); }
+
+    /* ================================================================
+       FORM
+    ================================================================ */
+    .form-body { padding: 32px 56px 0; }
+    .field-group { margin-bottom: 28px; }
+
     .field-label {
-      display: block; font-family: 'Cinzel', serif;
-      font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em;
-      text-transform: uppercase; color: var(--burgundy); margin-bottom: 10px;
+      display: block; font-family: 'Jost', sans-serif;
+      font-size: clamp(11px, 2vw, 14px); font-weight: 500;
+      letter-spacing: 0.30em; text-transform: uppercase;
+      color: var(--champ); margin-bottom: 10px;
     }
+
     .field-input {
-      width: 100%; padding: 13px 4px; background: transparent; border: none;
-      border-bottom: 1.5px solid rgba(110, 20, 38, 0.25); color: var(--ink);
-      font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 400;
-      letter-spacing: 0.03em; outline: none;
-      transition: border-color .35s var(--ease-luxe), box-shadow .35s var(--ease-luxe);
-      -webkit-appearance: none; appearance: none; border-radius: 0;
+      width: 100%; padding: 10px 0 12px;
+      background: transparent; border: none;
+      border-bottom: 1px solid var(--border-light);
+      border-radius: 0; color: var(--text-light);
+      font-family: 'Jost', sans-serif; font-size: 16px; font-weight: 400;
+      outline: none; transition: border-color var(--transition);
     }
-    .field-input::placeholder { font-size: 11.5px; color: rgba(110, 20, 38, 0.45); font-weight: 300; }
-    .field-input:focus { border-bottom-color: var(--burgundy); box-shadow: 0 8px 16px -12px rgba(110, 20, 38, 0.55); }
-    .field-input:disabled { -webkit-text-fill-color: var(--ink); color: var(--ink); opacity: 0.75; cursor: not-allowed; }
-    textarea.field-input {
-      resize: vertical; min-height: 88px; line-height: 1.65;
-      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px;
-      border: 1px solid rgba(110, 20, 38, 0.28); border-radius: 10px;
-      padding: 14px 16px; background: #ffffff; margin-top: 6px;
-    }
-    textarea.field-input:focus { border-color: var(--burgundy); }
+    .field-input:focus { border-bottom-color: var(--champ); }
+    .field-input::placeholder { color: var(--text-light-muted); }
+    .field-input:disabled { color: var(--text-light-soft); }
 
     .status-bar {
-      display: flex; align-items: center; gap: 9px;
-      padding: 10px 4px 4px; font-size: 12px; min-height: 28px;
-      color: var(--ink-muted); transition: color .3s ease;
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 12px; font-size: 13px; color: var(--text-light-soft);
+      font-family: 'Jost', sans-serif;
     }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--champagne); }
-    .status-bar.ready .status-dot { background: var(--champagne); }
-    .status-bar.searching, .status-bar.suggest { color: var(--burgundy-soft); }
-    .status-bar.searching .status-dot, .status-bar.suggest .status-dot { background: var(--burgundy-soft); box-shadow: 0 0 8px rgba(139, 42, 62, 0.5); }
-    .status-bar.found { color: var(--burgundy-deep); font-weight: 500; }
-    .status-bar.found .status-dot { background: var(--burgundy); }
-    .status-bar.not-found { color: #a3363f; }
-    .status-bar.not-found .status-dot { background: #c2505a; }
-    .status-bar.error, .status-bar.duplicate { color: #8a5a2e; }
-    .status-bar.error .status-dot, .status-bar.duplicate .status-dot { background: var(--champagne); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--champ-deep); }
+    .status-bar.found .status-dot { background: var(--champ); }
+    .status-bar.error .status-dot { background: #e08585; }
+    .status-bar.error { color: #f0b8b8; }
 
-    .suggest-box { display: none; flex-direction: column; gap: 8px; margin-top: 8px; }
-    .suggest-box.visible { display: flex; animation: suggestIn .45s var(--ease-luxe) both; }
-    @keyframes suggestIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    .suggest-btn {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      width: 100%; min-height: 48px; padding: 10px 16px; text-align: left; cursor: pointer;
-      background: #ffffff; border: 1px solid rgba(110, 20, 38, 0.3); border-radius: 10px;
-      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink);
-      transition: background .3s ease, border-color .3s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .suggest-btn:hover { background: var(--wine-mist); border-color: var(--burgundy); }
-    .suggest-btn:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
-    .suggest-name { word-break: break-word; }
-    .suggest-go { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--burgundy-soft); white-space: nowrap; flex-shrink: 0; }
-    @media (max-width: 390px) { .suggest-go { display: none; } }
-
-    /* ================= SEAT PLAQUE (royal blue velvet) ================= */
     .seat-panel {
-      background:
-        radial-gradient(ellipse 70% 120% at 50% 0%, rgba(93, 128, 214, 0.35) 0%, transparent 70%),
-        linear-gradient(135deg, var(--royal-dark) 0%, var(--royal) 50%, var(--royal-dark) 100%);
-      padding: 30px 40px 24px; text-align: center;
-      position: relative; z-index: 2; margin-top: 20px;
-      border-top: 1px solid var(--champagne); border-bottom: 3px solid var(--burgundy);
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35); overflow: hidden;
+      text-align: center; padding: 22px 20px;
+      background: linear-gradient(135deg, var(--royal-dark), var(--royal) 55%, var(--royal-dark));
+      border-top: 1px solid var(--champ-deep);
+      border-bottom: 1px solid var(--champ-deep);
+      margin: 0 -56px;
     }
-    .seat-panel::after {
-      content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
-      pointer-events: none;
-      background: linear-gradient(105deg, transparent 0%, rgba(255, 245, 228, 0.14) 50%, transparent 100%);
-      transform: skewX(-18deg); animation: plaqueSheen 5.5s ease-in-out infinite;
-    }
-    @keyframes plaqueSheen { 0% { transform: translateX(0) skewX(-18deg); } 55%, 100% { transform: translateX(420%) skewX(-18deg); } }
     .seat-panel-label {
-      font-family: 'Cinzel', serif; font-size: 10px; font-weight: 600;
-      letter-spacing: 0.36em; text-indent: 0.36em; text-transform: uppercase;
-      color: var(--champagne-light); margin-bottom: 8px;
+      font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--champ);
+      margin-bottom: 6px;
     }
     .seat-number {
-      font-family: 'Cinzel', serif; font-weight: 500;
-      font-size: clamp(52px, 13vw, 66px); line-height: 1; color: var(--ivory);
-      background: linear-gradient(120deg, #e8d6b4 0%, #fffdf8 30%, #c9a978 55%, #fffdf8 80%, #e8d6b4 100%);
-      background-size: 200% 100%;
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      animation: goldShine 4s linear infinite;
+      font-family: 'Cinzel', serif; font-size: 34px; font-weight: 600; color: var(--text-light);
     }
-    @keyframes goldShine { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
     .seat-sublabel {
-      font-size: 11px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--ivory-warm); margin-top: 6px; opacity: 0.85;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--text-light-soft); margin-top: 2px;
     }
 
-    /* ================= GUESTS & TOGGLES ================= */
-    .guest-section { padding: 0 50px; margin-top: 28px; position: relative; z-index: 2; }
-    #guestHint { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14.5px; color: var(--ink-muted); margin: -4px 0 16px; }
+    .guest-section { padding: 0 56px; }
+    .guest-hint {
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px;
+      color: var(--text-light-soft); margin-top: 4px; margin-bottom: 16px;
+    }
+
     .guest-field-row {
-      display: flex; align-items: flex-end; gap: 14px;
-      overflow: hidden; max-height: 0; opacity: 0;
-      transition: max-height .45s var(--ease-luxe), opacity .35s ease, margin .35s ease;
-      margin-bottom: 0; padding-bottom: 4px;
+      display: none; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+      padding: 12px 0; border-bottom: 1px dashed var(--border-light);
     }
-    .guest-field-row.show { max-height: 80px; opacity: 1; margin-bottom: 14px; }
-    .guest-num {
-      font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600;
-      color: var(--royal); min-width: 22px; text-align: right;
-      flex-shrink: 0; padding-bottom: 12px;
-    }
-    .guest-field-row.not-attending .field-input { text-decoration: line-through; opacity: 0.45; }
+    .guest-field-row.show { display: flex; }
+    .guest-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--champ); width: 22px; flex-shrink: 0; }
+    .guest-input-wrap { flex: 1; min-width: 0; }
+    .guest-input-wrap .field-input { padding: 6px 0 8px; font-size: 15px; }
 
-    .guest-input-wrap { position: relative; flex: 1; min-width: 0; }
-    .name-marquee {
-      display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 1.5px;
-      padding: 13px 4px; overflow: hidden; white-space: nowrap; pointer-events: none;
-      font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 400;
-      letter-spacing: 0.03em; line-height: normal; color: var(--ink);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
-              mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
-    }
-    .name-marquee-track { display: inline-block; white-space: nowrap; will-change: transform; animation: nameMarquee var(--mq-dur, 10s) linear infinite; }
-    .name-marquee-track span { display: inline-block; padding-right: 48px; }
-    @keyframes nameMarquee { 0%, 12% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .guest-input-wrap.marquee-on .name-marquee { display: block; opacity: 0.75; }
-    .guest-input-wrap.marquee-on .field-input { color: transparent; -webkit-text-fill-color: transparent; }
-    .guest-input-wrap.marquee-on .field-input:not(:disabled) ~ .name-marquee { opacity: 1; }
-    .guest-field-row.not-attending .guest-input-wrap.marquee-on .field-input ~ .name-marquee { text-decoration: line-through; opacity: 0.45; }
-
-    .attend-toggle { display: flex; align-items: center; gap: 9px; flex-shrink: 0; cursor: pointer; padding-bottom: 11px; user-select: none; }
-    .attend-toggle input[type="checkbox"] { display: none; }
+    .attend-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
+    .attend-toggle input { display: none; }
     .toggle-track {
-      width: 40px; height: 20px; border-radius: 20px;
-      background: rgba(110, 20, 38, 0.06); border: 1px solid rgba(110, 20, 38, 0.35);
-      position: relative; transition: background .35s var(--ease-luxe), border-color .35s var(--ease-luxe); flex-shrink: 0;
+      width: 32px; height: 17px; border-radius: 20px;
+      background: rgba(245,239,221,0.18); position: relative; flex-shrink: 0;
+      transition: background var(--transition);
+      border: 1px solid var(--border-light);
     }
     .toggle-thumb {
-      position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
-      background: #ffffff; box-shadow: 0 1px 4px rgba(74, 10, 23, 0.35);
-      transition: transform .35s var(--ease-luxe), background .35s var(--ease-luxe);
+      position: absolute; top: 1px; left: 1px;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: #fff; transition: transform var(--transition);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
     }
-    .attend-toggle input:checked + .toggle-track { background: var(--burgundy); border-color: var(--burgundy); }
-    .attend-toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(20px); background: var(--ivory-deep); }
-    .toggle-label {
-      font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--ink-subtle); white-space: nowrap; min-width: 82px; transition: color .3s ease;
-    }
-    .attend-toggle input:checked ~ .toggle-label { color: var(--burgundy); }
+    .attend-toggle input:checked + .toggle-track { background: var(--royal-soft); border-color: var(--royal-mist); }
+    .attend-toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(15px); }
+    .toggle-label { font-size: 12px; color: var(--text-light-soft); min-width: 124px; text-align: right; }
 
-    /* ================= MESSAGE & SUBMIT ================= */
-    .message-section { padding: 0 50px; margin-top: 14px; position: relative; z-index: 2; }
-    .btn-wrap { padding: 28px 50px 0; position: relative; z-index: 2; }
+    .btn-wrap { padding: 30px 56px 36px; }
     .btn-submit {
-      display: block; width: 100%; padding: 18px 28px;
-      background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy) 100%);
-      border: 1px solid var(--burgundy); cursor: pointer; border-radius: 10px;
-      font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600;
-      letter-spacing: 0.36em; text-indent: 0.36em; text-transform: uppercase;
-      color: var(--ivory); position: relative; overflow: hidden;
-      box-shadow: 0 12px 28px -12px rgba(74, 10, 23, 0.6);
-      transition: transform .4s var(--ease-luxe), box-shadow .4s var(--ease-luxe), border-color .4s ease;
+      width: 100%; padding: 16px; cursor: pointer;
+      background: linear-gradient(135deg, var(--royal-deep), var(--royal));
+      color: var(--text-light);
+      border: 1px solid var(--champ); border-radius: 8px;
+      font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.32em; text-transform: uppercase; text-indent: 0.32em;
+      transition: all var(--transition); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
     }
-    .btn-submit::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 245, 228, 0.22), transparent);
-      transform: translateX(-100%); transition: transform .8s ease;
-    }
-    .btn-submit:hover:not(:disabled)::after { transform: translateX(100%); }
-    .btn-submit:hover:not(:disabled) { border-color: var(--champagne); transform: translateY(-1.5px); box-shadow: 0 16px 32px -12px rgba(74, 10, 23, 0.65); }
-    .btn-submit:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; transform: none; }
+    .btn-submit:hover:not(:disabled) { background: linear-gradient(135deg, var(--royal), var(--royal-soft)); border-color: var(--champ-soft); }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-spinner {
-      display: none; width: 13px; height: 13px;
-      border: 1.5px solid rgba(255, 245, 228, 0.3); border-top-color: var(--ivory);
+      display: none; width: 14px; height: 14px;
+      border: 1.5px solid rgba(251,241,228,0.3); border-top-color: var(--text-light);
       border-radius: 50%; animation: spin .8s linear infinite;
-      margin-right: 10px; vertical-align: middle;
     }
     .btn-submit.loading .btn-spinner { display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ================= DEADLINE & NOTES ================= */
-    .deadline-notice { padding: 0 50px; margin-top: 32px; text-align: center; position: relative; z-index: 2; }
-    .deadline-box {
-      display: inline-block; padding: 14px 28px; border-radius: 10px;
-      background: rgba(29, 63, 154, 0.06); border: 1px solid rgba(29, 63, 154, 0.35);
+    .note-section {
+      padding: 24px 56px 30px;
+      border-top: 1px solid var(--border-light); margin-top: 6px; text-align: center;
     }
-    .deadline-box p { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--royal-deep); line-height: 1.7; }
-    .deadline-box p strong { color: var(--burgundy); font-weight: 600; letter-spacing: 0.16em; font-size: 12px; }
-
-    .note-section { padding: 30px 50px 48px; text-align: center; position: relative; z-index: 2; }
-    .note-section .heart-rule { margin-bottom: 24px; }
     .note-section p {
-      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px;
-      line-height: 1.85; color: var(--ink-muted); margin-bottom: 12px;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px;
+      line-height: 1.9; color: var(--text-light-soft); margin-bottom: 10px;
     }
-    .note-section p strong { color: var(--burgundy); font-weight: 600; font-style: normal; }
-    .sign-off {
-      font-family: 'Pinyon Script', cursive; font-size: clamp(30px, 8vw, 42px);
-      display: inline-block; margin-top: 18px; white-space: nowrap; line-height: 1.15;
-      padding: 0.1em 0.3em 0.2em; color: var(--burgundy);
+    .note-section p:last-child { margin-bottom: 0; }
+    .note-section p strong { color: var(--champ); font-style: normal; font-weight: 600; }
+
+    /* DEADLINE — champagne */
+    .deadline-band {
+      padding: 14px 56px;
+      background: linear-gradient(135deg, var(--royal-dark), var(--royal));
+      border-top: 1px solid var(--champ-deep); border-bottom: 1px solid var(--champ-deep);
+      text-align: center;
+      position: relative;
     }
-    .sign-off-date {
-      font-family: 'Cinzel', serif; font-size: 9.5px; font-weight: 600;
-      letter-spacing: 0.34em; text-indent: 0.34em; color: var(--royal); display: block; margin-top: 4px;
+    .deadline-band::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(120deg, rgba(255,255,255,0.06) 0%, transparent 55%);
+    }
+    .deadline-label {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(9px, 1.8vw, 12px); font-weight: 600;
+      letter-spacing: 0.38em; text-transform: uppercase;
+      color: var(--champ); opacity: 0.95;
+      display: block; margin-bottom: 4px;
+      position: relative; z-index: 1;
+    }
+    .deadline-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 3.2vw, 22px); font-style: italic; font-weight: 500;
+      color: var(--text-light); letter-spacing: 0.06em;
+      position: relative; z-index: 1;
     }
 
-    .page-footer { margin-top: 30px; text-align: center; position: relative; z-index: 3; }
-    .page-footer p { font-size: 10px; color: rgba(20, 48, 122, 0.55); letter-spacing: 0.32em; text-transform: uppercase; }
+    .page-footer { margin-top: 24px; text-align: center; position: relative; z-index: 3; }
+    .page-footer p {
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px;
+      color: var(--champ);
+    }
 
-    /* ================= THANK-YOU MODAL ================= */
+    /* ---- "Did you mean" suggestions ---- */
+    .status-bar.suggest { color: var(--champ-soft); }
+    .status-bar.suggest .status-dot { background: var(--champ); }
+    .suggest-box { display: none; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .suggest-box.visible { display: flex; animation: suggestIn .35s ease both; }
+    @keyframes suggestIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .suggest-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; min-height: 48px; padding: 10px 16px; text-align: left; cursor: pointer;
+      background: rgba(230,207,164,0.08); border: 1px solid var(--border-light); border-radius: 8px;
+      font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 500; color: var(--text-light);
+      transition: background var(--transition), border-color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .suggest-btn:hover { background: rgba(230,207,164,0.16); border-color: var(--champ); }
+    .suggest-btn:focus-visible { outline: 2px solid var(--champ); outline-offset: 2px; }
+    .suggest-name { word-break: break-word; }
+    .suggest-go { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--champ); white-space: nowrap; flex-shrink: 0; }
+
+    /* ---- Message to the Couple ---- */
+    .message-group { padding: 6px 56px 0; }
+    .message-input {
+      width: 100%; min-height: 96px; resize: vertical; padding: 12px 14px;
+      background: rgba(245,239,221,0.05); border: 1px solid var(--border-light);
+      border-radius: 10px; color: var(--text-light);
+      font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.55;
+      outline: none; transition: border-color var(--transition), background var(--transition);
+    }
+    .message-input:focus { border-color: var(--champ); background: rgba(245,239,221,0.08); }
+    .message-input::placeholder { color: var(--text-light-muted); font-style: italic; }
+    .optional-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+      font-size: 14px; letter-spacing: 0.02em; text-transform: none; color: var(--text-light-muted); }
+    .message-count { text-align: right; font-size: 12px; color: var(--text-light-muted); margin-top: 6px; }
+
+    /* ================= THANK-YOU MODAL (summary layout) ================= */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(12, 29, 79, 0.55);
+      position: fixed; inset: 0;
+      background: rgba(8,18,50,0.82);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       display: flex; align-items: center; justify-content: center;
-      z-index: 500; padding: 24px; opacity: 0; pointer-events: none;
-      transition: opacity .4s var(--ease-luxe);
+      z-index: 999; padding: 24px; opacity: 0; pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1);
     }
-    .modal-overlay.active { opacity: 1; pointer-events: all; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
     .modal {
-      width: 100%; max-width: 470px; transform: scale(0.94) translateY(18px);
-      transition: transform .45s var(--ease-luxe);
-      background: #ffffff; border: 1px solid var(--burgundy); border-radius: 20px; overflow: hidden;
+      width: 100%; max-width: 470px;
+      transform: scale(0.94) translateY(18px);
+      transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
+      background: linear-gradient(165deg, var(--wine-deep) 0%, var(--wine) 60%, var(--wine-deep) 100%);
+      border: 1px solid var(--champ-deep);
+      border-radius: 20px; overflow: hidden;
       max-height: 90vh; display: flex; flex-direction: column;
-      box-shadow: 0 35px 90px rgba(12, 29, 79, 0.45);
+      box-shadow: 0 35px 100px rgba(0,0,0,0.7), 0 0 0 6px rgba(196,161,112,0.08);
     }
-    .modal-overlay.active .modal { transform: none; }
-    .modal-accent { height: 5px; background: linear-gradient(90deg, var(--royal-deep), var(--champagne), var(--burgundy)); flex-shrink: 0; }
+    .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+    .modal-accent { height: 4px; background: linear-gradient(90deg, var(--royal), var(--champ), var(--champ-soft), var(--champ), var(--royal)); flex-shrink: 0; }
     .modal-scroll { overflow-y: auto; }
     .modal-header {
-      padding: 34px 30px 20px; text-align: center; border-bottom: 1px solid var(--line-soft);
-      background: radial-gradient(circle at 50% 0%, var(--ivory-warm) 0%, #ffffff 80%);
+      padding: 34px 30px 20px; text-align: center;
+      border-bottom: 1px solid var(--border-light);
+      background: radial-gradient(circle at 50% 0%, rgba(230,207,164,0.12) 0%, transparent 75%);
     }
-    .modal-icon { display: block; font-size: 24px; margin: 0 auto 6px; }
-    .modal-names { font-family: 'Pinyon Script', cursive; font-size: 40px; color: var(--burgundy); line-height: 1.1; }
-    .modal-tagline { font-family: 'Cinzel', serif; font-size: 9px; font-weight: 600; letter-spacing: 0.32em; color: var(--royal); margin-top: 6px; display: block; text-transform: uppercase; }
+    .modal-names { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(32px, 8vw, 40px); color: var(--champ); line-height: 1.2; padding: 0.04em 0.2em 0.1em; white-space: nowrap; }
+    .modal-amp-inline { font-size: 0.72em; color: var(--champ-soft); margin: 0 0.04em 0 0.02em; }
+    .modal-tagline {
+      font-family: 'Cinzel', serif; font-size: 9px; font-weight: 600;
+      letter-spacing: 0.32em; color: var(--text-light-muted); margin-top: 8px;
+      display: block; text-transform: uppercase;
+    }
     .modal-body { padding: 26px 32px 34px; text-align: center; }
-    .modal-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 10px; }
-    .modal-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 24px; }
-    .summary-card { background: var(--ivory); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; text-align: left; margin-bottom: 24px; }
-    .summary-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+    .modal-title {
+      font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; color: var(--champ); margin-bottom: 10px;
+    }
+    .modal-message {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 17px; font-weight: 500; color: var(--text-light-soft); line-height: 1.7; margin-bottom: 24px;
+    }
+    .summary-card {
+      background: rgba(230,207,164,0.05); border: 1px solid var(--border-light);
+      border-radius: 10px; padding: 20px 22px; text-align: left; margin-bottom: 24px;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(230,207,164,0.18);
+    }
     .summary-row:last-child { border-bottom: none; }
-    .summary-label { font-family: 'Cinzel', serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--royal); flex-shrink: 0; }
-    .summary-value { font-size: 12.5px; font-weight: 500; color: var(--ink); text-align: right; }
-    .summary-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-    .summary-badge.accept { background: rgba(110, 20, 38, 0.08); color: var(--burgundy); border: 1px solid rgba(110, 20, 38, 0.3); }
-    .summary-badge.decline { background: rgba(29, 63, 154, 0.07); color: var(--royal-deep); border: 1px solid rgba(29, 63, 154, 0.3); }
+    .summary-label {
+      font-family: 'Cinzel', serif; font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--champ); flex-shrink: 0;
+    }
+    .summary-value { font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-light); text-align: right; }
+    .summary-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 4px;
+      font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .summary-badge.accept { background: rgba(230,207,164,0.16); color: var(--champ-soft); border: 1px solid rgba(230,207,164,0.55); }
+    .summary-badge.decline { background: rgba(224,133,133,0.10); color: #f0b8b8; border: 1px solid rgba(224,133,133,0.35); }
     .summary-names { list-style: none; text-align: right; }
-    .summary-names li { font-size: 12.5px; color: var(--ink); line-height: 1.6; }
-    .summary-note { text-align: left; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--ink-muted); font-size: 14.5px; line-height: 1.6; }
+    .summary-names li { font-size: 13px; color: var(--text-light); line-height: 1.5; padding: 2px 0; }
+    .summary-part { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--champ); }
+    .summary-note, .summary-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px;
+      color: var(--text-light-soft); line-height: 1.55; text-align: right; white-space: pre-wrap; word-break: break-word; }
     .modal-actions { display: flex; gap: 10px; }
     .btn-modal-close {
-      display: inline-flex; align-items: center; justify-content: center; flex: 1;
-      padding: 15px 24px; border-radius: 10px; border: 1px solid var(--burgundy); cursor: pointer;
-      font-family: 'Cinzel', serif; font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
-      background: var(--burgundy); color: var(--ivory); transition: background .35s var(--ease-luxe);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 1; padding: 15px 24px; border-radius: 8px;
+      border: 1px solid var(--champ); cursor: pointer;
+      font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+      background: linear-gradient(135deg, var(--royal-deep), var(--royal)); color: var(--text-light);
     }
-    .btn-modal-close:hover { background: var(--burgundy-deep); }
+    .btn-modal-close:hover { background: linear-gradient(135deg, var(--royal), var(--royal-soft)); }
+    .btn-modal-close:focus-visible, .btn-submit:focus-visible { outline: 2px solid var(--champ-soft); outline-offset: 3px; }
 
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 580px) {
-      body { padding: 28px 14px 56px; background-attachment: scroll; }
-      .card-header, .form-body, .btn-wrap, .note-section, .seat-panel,
-      .guest-section, .deadline-notice, .message-section { padding-left: 24px; padding-right: 24px; }
+    @media (max-width: 540px) {
+      .card-header, .tagline-band, .form-body, .btn-wrap,
+      .note-section, .guest-section, .deadline-band, .message-group { padding-left: 26px; padding-right: 26px; }
       .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+      .suggest-go { display: none; }
+      .seat-panel { margin: 0 -26px; }
     }
-    @media (max-width: 390px) {
-      .card-header, .form-body, .btn-wrap, .note-section, .seat-panel,
-      .guest-section, .deadline-notice, .message-section { padding-left: 18px; padding-right: 18px; }
+    @media (max-width: 380px) {
+      .card-header, .tagline-band, .form-body, .btn-wrap,
+      .note-section, .guest-section, .deadline-band, .message-group { padding-left: 18px; padding-right: 18px; }
+      .seat-panel { margin: 0 -18px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .card-wrap, .bg-glow, .suggest-box.visible { animation: none !important; }
+      .modal { transform: none !important; }
     }
+  
+    /* ---- Premium extras ---- */
+    .status-bar.not-found .status-dot, .status-bar.duplicate .status-dot { background: #e08585; }
+    .status-bar.not-found, .status-bar.duplicate { color: #f0b8b8; }
+    .status-bar.searching { color: var(--champ-soft); }
+    .guest-field-row.not-attending .guest-input-wrap .field-input { text-decoration: line-through; opacity: 0.5; }
+    .guest-input-wrap { position: relative; }
+    .name-marquee {
+      display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 1px;
+      padding: 6px 0 8px; overflow: hidden; white-space: nowrap; pointer-events: none;
+      font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 400; color: var(--text-light-soft);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8px, #000 calc(100% - 12px), transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 8px, #000 calc(100% - 12px), transparent 100%);
+    }
+    .name-marquee-track { display: inline-block; white-space: nowrap; will-change: transform; animation: nameMarquee var(--mq-dur, 10s) linear infinite; }
+    .name-marquee-track span { display: inline-block; padding-right: 48px; }
+    @keyframes nameMarquee { 0%, 12% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .guest-input-wrap.marquee-on .name-marquee { display: block; }
+    .guest-input-wrap.marquee-on .field-input { color: transparent; -webkit-text-fill-color: transparent; }
+    .field-input:disabled { -webkit-text-fill-color: var(--text-light-soft); opacity: 1; }
+    @media (max-width: 540px) { .toggle-label { min-width: 0; } }
   </style>
 </head>
 <body>
 
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
 
+  <!-- ══ MAIN CARD ══ -->
   <div class="card-wrap">
-    <div class="card-outer-frame">
+    <div class="card-f1"><div class="card-f2"><div class="card">
+      <div class="card-accent-stripe"></div>
+      <div class="card-ib1"></div>
 
-      <!-- CARD HEADER: royal blue, champagne frame, burgundy band -->
-      <div class="invite-banner">
-        <svg class="invite-corner tl" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
-        <svg class="invite-corner tr" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
-        <svg class="invite-corner bl" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
-        <svg class="invite-corner br" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
-        <div class="invite-text">
-          <svg class="invite-crest" aria-hidden="true" viewBox="0 0 60 30"><g fill="none" stroke="#e8d6b4" stroke-width="1.2"><circle cx="24" cy="18" r="9"/><circle cx="36" cy="18" r="9"/></g><path d="M30 2 C27 5 27 8 30 10 C33 8 33 5 30 2 Z" fill="#a3263f"/><path d="M30 10 C24 9 21 6 20 3 C24 3 28 5 30 10 Z M30 10 C36 9 39 6 40 3 C36 3 32 5 30 10 Z" fill="#e8d6b4" opacity=".85"/></svg>
-          <span class="invite-eyebrow">The Wedding of</span>
-          <div class="invite-couple">
-            <span class="invite-couple-line">Paul</span>
-            <span class="invite-couple-line invite-amp">&amp;</span>
-            <span class="invite-couple-line">Marj</span>
-          </div>
-          <span class="invite-date">May 6, 2027</span>
+      <div class="card-header">
+        <p class="header-eyebrow">The Wedding Of</p>
+        <div class="couple-stack">
+          <span class="couple-name">Paul</span>
+          <span class="couple-amp">&amp;</span>
+          <span class="couple-name">Marj</span>
         </div>
+        <p class="wedding-date"><span class="nw">May 6, 2027</span></p>
+        <div class="names-rule">
+          <div class="names-rule-line-l"></div>
+          <div class="names-rule-dot"></div>
+          <div class="names-rule-flower">&#10047;</div>
+          <div class="names-rule-dot"></div>
+          <div class="names-rule-line-r"></div>
+        </div>
+        <span class="header-title">RSVP</span>
       </div>
 
-      <div class="card">
-
-        <!-- HEADER -->
-        <div class="card-header">
-          <span class="header-title">RSVP</span>
-          <div class="heart-rule" aria-hidden="true"><span></span><svg class="rule-floret" aria-hidden="true" viewBox="-15 -10 30 20"><path d="M-3 1 C-8 -5 -13 -4 -14 0 C-10 1 -6 3 -3 1 Z" fill="#1d3f9a"/><path d="M3 1 C8 -5 13 -4 14 0 C10 1 6 3 3 1 Z" fill="#1d3f9a"/><circle r="5.2" fill="#6e1426"/><path d="M-2.6 -0.6 A2.8 2.4 0 1 1 1.8 2" fill="none" stroke="#c48590" stroke-width="1"/><circle r="1.2" fill="#3a0610"/></svg><span></span></div>
-          <p class="header-subtitle">
-            The honour of your presence is requested.<br>
-            Kindly confirm your attendance by completing the form below.
-          </p>
-        </div>
-
-        <!-- FORM -->
-        <div class="form-body">
-          <div class="field-group">
-            <label class="field-label" for="guestSearch">Guest Full Name</label>
-            <input type="text" id="guestSearch" class="field-input"
-              placeholder="Enter your First and Last Name."
-              autocomplete="off" spellcheck="false" />
-            <div class="status-bar ready" id="statusBar">
-              <div class="status-dot"></div>
-              <span id="statusText">Enter your name above to continue</span>
-            </div>
-            <div class="suggest-box" id="suggestBox" role="list"></div>
-          </div>
-        </div>
-
-        <!-- SEAT + GUESTS -->
-        <div id="seatPanel" style="display:none;">
-          <div class="seat-panel">
-            <div class="seat-panel-label">Reserved in your honour</div>
-            <div class="seat-number" id="seatNumber">&#8212;</div>
-            <div class="seat-sublabel">guests included in the invitation</div>
-          </div>
-          <div class="guest-section">
-            <div class="field-group" style="margin-top:22px;">
-              <label class="field-label">Confirm Attendance</label>
-              <p id="guestHint">Toggle each name below to mark who will be attending.</p>
-              <div id="guestFields"></div>
-            </div>
-          </div>
-
-          <!-- MESSAGE TO THE COUPLE -->
-          <div class="message-section">
-            <div class="field-group" style="margin-top:6px; margin-bottom:8px;">
-              <label class="field-label" for="messageToCouple">Message to the Couple</label>
-              <textarea id="messageToCouple" class="field-input" placeholder="Share your well-wishes for Paul & Marj (optional)"></textarea>
-            </div>
-          </div>
-
-          <div class="btn-wrap">
-            <button class="btn-submit" id="submitBtn" onclick="submitRSVP()" disabled>
-              <span class="btn-spinner"></span>
-              <span id="submitBtnText">Confirm Response</span>
-            </button>
-          </div>
-        </div>
-        <br>
-        <!-- RSVP DEADLINE NOTICE -->
-        <div class="deadline-notice">
-          <div class="deadline-box">
-            <p>Kindly submit your RSVP before <strong><br>March 1, 2027</strong></p>
-          </div>
-        </div>
-        <br>
-        <!-- NOTES -->
-        <div class="note-section">
-          <div class="heart-rule" aria-hidden="true"><span></span><svg class="rule-floret" aria-hidden="true" viewBox="-15 -10 30 20"><path d="M-3 1 C-8 -5 -13 -4 -14 0 C-10 1 -6 3 -3 1 Z" fill="#1d3f9a"/><path d="M3 1 C8 -5 13 -4 14 0 C10 1 6 3 3 1 Z" fill="#1d3f9a"/><circle r="5.2" fill="#6e1426"/><path d="M-2.6 -0.6 A2.8 2.4 0 1 1 1.8 2" fill="none" stroke="#c48590" stroke-width="1"/><circle r="1.2" fill="#3a0610"/></svg><span></span></div>
-          <p>Only guests with <strong>CONFIRMED RSVPs</strong> will be accommodated at the celebration. We respectfully ask that attendance be limited to the invited guests whose names appear on the invitation.</p>
-          <p><strong>STRICTLY NO PLUS ONES.</strong><br>Thank you for your kind understanding.</p>
-          <span class="sign-off">Paul &amp; Marj</span>
-          <span class="sign-off-date">MAY 6 &middot; 2027</span>
-        </div>
-
+      <div class="tagline-band">
+        <p class="tagline-text">
+          Every seat has been reserved with love.<br/>
+          <strong>Please confirm your attendance below.</strong>
+        </p>
       </div>
-    </div>
+
+      <div class="form-body">
+        <div class="field-group">
+          <label class="field-label" for="guestSearch">Guest Name</label>
+          <input type="text" id="guestSearch" class="field-input"
+            placeholder="Enter your First and Last Name."
+            autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" />
+          <div class="status-bar ready" id="statusBar" aria-live="polite">
+            <div class="status-dot"></div>
+            <span id="statusText">Enter your name above to continue</span>
+          </div>
+          <div class="suggest-box" id="suggestBox" role="list"></div>
+        </div>
+        <div class="rsvp-section" id="rsvpSection"></div>
+      </div>
+
+      <div id="seatPanel" style="display:none;">
+        <div class="seat-panel">
+          <div class="seat-panel-label">Seats Reserved In Your Honor</div>
+          <div class="seat-number" id="seatNumber">&#8212;</div>
+          <div class="seat-sublabel">guest(s) included in this invitation</div>
+        </div>
+        <div class="guest-section">
+          <div class="field-group" style="margin-top:22px;">
+            <label class="field-label">Confirm Attendance</label>
+            <p class="guest-hint" id="guestHint">Toggle each name below to mark who will be attending.</p>
+            <div id="guestFields"></div>
+          </div>
+        </div>
+        <div class="message-group">
+          <label class="field-label" for="messageToCouple">Message to the Couple <span class="optional-tag">(optional)</span></label>
+          <textarea id="messageToCouple" class="message-input" maxlength="500"
+            placeholder="Share your wishes, a favorite memory, or a few words of love for Paul &amp; Marj…"></textarea>
+          <div class="message-count"><span id="messageCount">0</span> / 500</div>
+        </div>
+        <div class="btn-wrap">
+          <button class="btn-submit" id="submitBtn" onclick="submitRSVP()" disabled>
+            <span class="btn-spinner"></span>
+            <span id="submitBtnText">Confirm Response</span>
+          </button>
+        </div>
+      </div>
+      <br>
+      <!-- RSVP DEADLINE -->
+      <div class="deadline-band">
+        <span class="deadline-label">RSVP Deadline</span>
+        <span class="deadline-date">March 1, 2027</span>
+      </div>
+
+      <div class="note-section">
+        <p>Only guests with a <strong>confirmed RSVP</strong> will be accommodated at the wedding. We kindly ask that you refer to the names listed on your invitation.</p>
+        <p><strong>STRICTLY NO PLUS ONES.</strong><br/>Thank you for your kind understanding.</p>
+      </div>
+    </div></div></div>
   </div>
 
-  <div class="page-footer"><p>with love &amp; gratitude</p></div>
+  <div class="page-footer">
+    <p>Paul &amp; Marj &#8212; with love &amp; gratitude</p>
+  </div>
 
-  <!-- MODAL -->
-  <div class="modal-overlay" id="modalOverlay">
+  <!-- ══ THANK-YOU MODAL ══ -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal" id="modalBox">
       <div class="modal-accent"></div>
       <div class="modal-scroll">
         <div class="modal-header">
-          <span class="modal-icon beat-heart" aria-hidden="true">&#9829;</span>
-          <div class="modal-names">Paul &amp; Marj</div>
+          <div class="modal-names">Paul<span class="modal-amp-inline">&amp;</span>Marj</div>
           <span class="modal-tagline">with love &amp; gratitude &middot; 05.06.2027</span>
         </div>
         <div class="modal-body">
-          <h2 class="modal-title">Thank You</h2>
-          <p class="modal-message" id="modalMessage">
-            Your response has been received.<br>
-            We are excited to celebrate our special day with you.
-          </p>
-
-          <div class="summary-card" id="summaryCard">
-            <!-- populated by JS -->
-          </div>
-
+          <h2 class="modal-title" id="modalTitle">Thank You</h2>
+          <p class="modal-message" id="modalMessage">Your response has been received.</p>
+          <div class="summary-card" id="summaryCard"></div>
           <div class="modal-actions">
-            <button type="button" class="btn-modal-close" onclick="closeModal()">Back to RSVP</button>
+            <button type="button" class="btn-modal-close" id="modalCloseBtn" onclick="closeModal()">Back to RSVP</button>
           </div>
         </div>
       </div>
@@ -601,6 +686,7 @@
         });
     }
     var currentGuest=null, debounceTimer=null, MAX_GUESTS=20;
+    var ROMAN=['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii','xix','xx'];
     var searchInput=document.getElementById('guestSearch');
     var statusBar=document.getElementById('statusBar');
     var statusText=document.getElementById('statusText');
@@ -642,7 +728,7 @@
         var prefill = isMain ? currentGuest.name : (companions[i-2] || '');
         var locked = !isMain && mode === 'Fixed';
         html += '<div class="guest-field-row show" id="guestRow' + i + '">' +
-          '<span class="guest-num">' + i + '.</span>' +
+          '<span class="guest-num">' + ROMAN[i-1] + '.</span>' +
           '<div class="guest-input-wrap"><input type="text" id="guest' + i + '" class="field-input" value="' + escapeHtml(prefill) + '" placeholder="' + (isMain ? 'Main Guest' : 'Guest ' + i) + '" ' + (isMain || locked ? 'disabled' : '') + ' /><span class="name-marquee" aria-hidden="true"><span class="name-marquee-track"></span></span></div>' +
           '<label class="attend-toggle" title="Toggle attendance">' +
             '<input type="checkbox" id="guestAttend' + i + '" checked onchange="toggleGuestAttendance(' + i + ')" />' +
@@ -660,7 +746,7 @@
 
     /* ---------- Marquee scroll for long names on mobile (design only) ---------- */
     var mqCanvas = document.createElement('canvas').getContext('2d');
-    var mqMobile = window.matchMedia('(max-width: 580px)');
+    var mqMobile = window.matchMedia('(max-width: 540px)');
     var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function refreshNameMarquee(inp){
@@ -725,7 +811,7 @@
       seatPanel.style.display='none';
       currentGuest=null; seatNumber.textContent='—';
       document.getElementById('guestFields').innerHTML='';
-      messageToCouple.value='';
+      messageToCouple.value=''; updateMsgCount();
       submitBtn.disabled=true;
     }
 
@@ -765,6 +851,9 @@
       if(result.alreadySubmitted){ setStatus('duplicate','RSVP already received — thank you, '+result.name+'!'); hideRSVP(); return; }
       setStatus('found','Invitation found — welcome, '+result.name+'.'); showRSVP(result);
     }
+
+    function updateMsgCount(){ var c=document.getElementById('messageCount'); if(c) c.textContent=messageToCouple.value.length; }
+    messageToCouple.addEventListener('input', updateMsgCount);
 
     rpc('getRsvpStatus').then(function(status){ if (status && status.active === false) lockRsvpClosed(); }).catch(function(){});
 
