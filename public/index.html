@@ -45,14 +45,11 @@
       font-family: 'Montserrat', sans-serif;
       color: var(--ink);
       background-color: var(--ivory-warm);
-      /* ivory silk with a faint royal blue & burgundy vignette */
+      /* plain ivory with a faint royal blue & burgundy vignette */
       background-image:
         radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 253, 248, 0.9) 0%, transparent 70%),
         radial-gradient(circle at 0% 100%, rgba(29, 63, 154, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 100% 100%, rgba(110, 20, 38, 0.10) 0%, transparent 45%),
-        repeating-linear-gradient(90deg,
-          rgba(255, 253, 248, 0) 0px, rgba(255, 253, 248, 0.75) 38px,
-          rgba(214, 192, 164, 0.22) 74px, rgba(255, 253, 248, 0) 110px);
+        radial-gradient(circle at 100% 100%, rgba(110, 20, 38, 0.10) 0%, transparent 45%);
       background-attachment: fixed;
       display: flex; flex-direction: column; align-items: center;
       justify-content: flex-start; padding: 56px 20px 72px;
@@ -60,30 +57,6 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
-    /* ================= FALLING PETALS — burgundy, royal blue & ivory ================= */
-    .twinkle-layer {
-      position: fixed; inset: 0; pointer-events: none;
-      z-index: 1; overflow: hidden; contain: strict;
-    }
-    .twinkle {
-      position: absolute;
-      width: var(--s); height: calc(var(--s) * 1.25);
-      background: radial-gradient(ellipse at 30% 30%, #b0485e 0%, #7d1a2f 55%, #5b0f1f 100%);
-      border-radius: 80% 10% 80% 30%;
-      opacity: 0;
-      will-change: transform, opacity;
-      animation: petalDrift calc(var(--t) * 3.2) ease-in-out var(--d) infinite;
-    }
-    .twinkle:nth-child(3n) { background: radial-gradient(ellipse at 30% 30%, #fffdf8 0%, #efe3d2 70%, #dcc6aa 100%); }
-    .twinkle:nth-child(4n) { background: radial-gradient(ellipse at 30% 30%, #6f8fd8 0%, #1d3f9a 60%, #0c1d4f 100%); }
-    @keyframes petalDrift {
-      0%   { opacity: 0; transform: translate(0, -30px) rotate(0deg); }
-      15%  { opacity: .55; }
-      85%  { opacity: .45; }
-      100% { opacity: 0; transform: translate(26px, 150px) rotate(220deg); }
-    }
-    .banner-sparkles { display: none; }
 
     /* ================= CARD ================= */
     .card-wrap {
@@ -477,14 +450,11 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-      .twinkle-layer { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- DECORATIVE LAYER (click-through) -->
-  <div class="twinkle-layer" id="twinkleLayer" aria-hidden="true"></div>
 
   <div class="card-wrap">
     <div class="card-outer-frame">
@@ -505,7 +475,6 @@
           </div>
           <span class="invite-date">May 6, 2027</span>
         </div>
-        <div class="banner-sparkles" id="bannerSparkles" aria-hidden="true"></div>
       </div>
 
       <div class="card">
@@ -618,44 +587,6 @@
   </div>
 
   <script>
-    /* ================================================================
-       DECORATIVE ANIMATIONS — TWINKLES (DESIGN ONLY)
-    ================================================================ */
-    (function(){
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
-
-      function rand(a, b){ return a + Math.random() * (b - a); }
-
-      // Background twinkles (behind the card)
-      var twinkleLayer = document.getElementById('twinkleLayer');
-      var isMobile = window.innerWidth <= 768;
-      var bgCount = isMobile ? 12 : 26, bannerCount = isMobile ? 5 : 9;
-      for (var t = 0; t < bgCount; t++) {
-        var s = document.createElement('span');
-        s.className = 'twinkle';
-        s.style.left = rand(0, 100) + '%';
-        s.style.top = rand(0, 100) + '%';
-        s.style.setProperty('--s', rand(6, 14).toFixed(1) + 'px');
-        s.style.setProperty('--t', rand(2.4, 4.6).toFixed(2) + 's');
-        s.style.setProperty('--d', (-rand(0, 4.6)).toFixed(2) + 's');
-        twinkleLayer.appendChild(s);
-      }
-
-      // Sparkles over the names in the banner
-      var bannerSparkles = document.getElementById('bannerSparkles');
-      for (var b = 0; b < bannerCount; b++) {
-        var sp = document.createElement('span');
-        sp.className = 'twinkle';
-        sp.style.left = rand(4, 96) + '%';
-        sp.style.top = rand(8, 90) + '%';
-        sp.style.setProperty('--s', rand(5, 11).toFixed(1) + 'px');
-        sp.style.setProperty('--t', rand(2, 3.8).toFixed(2) + 's');
-        sp.style.setProperty('--d', (-rand(0, 3.8)).toFixed(2) + 's');
-        bannerSparkles.appendChild(sp);
-      }
-    })();
-
     /* ================================================================
        RSVP FORM — Vercel + Neon (POST /api/rpc replaces google.script.run)
     ================================================================ */
