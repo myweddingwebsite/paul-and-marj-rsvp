@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>RSVP &#8212; Paul &amp; Marj</title>
+  <meta name="theme-color" content="#14307a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Elegant & Classy — burgundy & royal blue */
+      --burgundy:        #6e1426;
+      --burgundy-deep:   #4a0a17;
+      --burgundy-dark:   #3a0610;
+      --burgundy-soft:   #8b2a3e;
+      --wine-mist:       rgba(110, 20, 38, 0.08);
+      --royal:           #1d3f9a;
+      --royal-deep:      #14307a;
+      --royal-dark:      #0c1d4f;
+      --royal-soft:      #3d5fb8;
+      --ivory:           #fffdf8;
+      --ivory-warm:      #f8f1e6;
+      --ivory-deep:      #efe3d2;
+      --linen:           #e6d6c0;
+      --champagne:       #c9a978;
+      --champagne-light: #e8d6b4;
+      --dusty-rose:      #c48590;
+      --ink:             #4a0a17;
+      --ink-muted:       #7a4650;
+      --ink-subtle:      #a6848a;
+      --line:            rgba(110, 20, 38, 0.22);
+      --line-soft:       rgba(110, 20, 38, 0.12);
+      --ease-luxe:       cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ink);
+      background-color: var(--ivory-warm);
+      /* ivory silk with a faint royal blue & burgundy vignette */
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 253, 248, 0.9) 0%, transparent 70%),
+        radial-gradient(circle at 0% 100%, rgba(29, 63, 154, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(110, 20, 38, 0.10) 0%, transparent 45%),
+        repeating-linear-gradient(90deg,
+          rgba(255, 253, 248, 0) 0px, rgba(255, 253, 248, 0.75) 38px,
+          rgba(214, 192, 164, 0.22) 74px, rgba(255, 253, 248, 0) 110px);
+      background-attachment: fixed;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: flex-start; padding: 56px 20px 72px;
+      overflow-x: hidden; position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ================= FALLING PETALS — burgundy, royal blue & ivory ================= */
+    .twinkle-layer {
+      position: fixed; inset: 0; pointer-events: none;
+      z-index: 1; overflow: hidden; contain: strict;
+    }
+    .twinkle {
+      position: absolute;
+      width: var(--s); height: calc(var(--s) * 1.25);
+      background: radial-gradient(ellipse at 30% 30%, #b0485e 0%, #7d1a2f 55%, #5b0f1f 100%);
+      border-radius: 80% 10% 80% 30%;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: petalDrift calc(var(--t) * 3.2) ease-in-out var(--d) infinite;
+    }
+    .twinkle:nth-child(3n) { background: radial-gradient(ellipse at 30% 30%, #fffdf8 0%, #efe3d2 70%, #dcc6aa 100%); }
+    .twinkle:nth-child(4n) { background: radial-gradient(ellipse at 30% 30%, #6f8fd8 0%, #1d3f9a 60%, #0c1d4f 100%); }
+    @keyframes petalDrift {
+      0%   { opacity: 0; transform: translate(0, -30px) rotate(0deg); }
+      15%  { opacity: .55; }
+      85%  { opacity: .45; }
+      100% { opacity: 0; transform: translate(26px, 150px) rotate(220deg); }
+    }
+    .banner-sparkles { display: none; }
+
+    /* ================= CARD ================= */
+    .card-wrap {
+      width: 100%; max-width: 580px;
+      position: relative; z-index: 2;
+      animation: cardEntrance 1.2s var(--ease-luxe) both;
+    }
+    @keyframes cardEntrance {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    .card-outer-frame {
+      position: relative; padding: 1px; border-radius: 26px;
+      background: linear-gradient(to bottom, #d9c29c 0%, #1d3f9a 35%, #6e1426 70%, #d9c29c 100%);
+      box-shadow:
+        0 34px 80px -30px rgba(12, 29, 79, 0.45),
+        0 0 0 7px rgba(255, 253, 248, 0.55);
+    }
+
+    /* ================= CARD HEADER (royal blue, framed in champagne, burgundy band) ================= */
+    .invite-banner {
+      position: relative; z-index: 3;
+      container-type: inline-size;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 40%, rgba(93, 128, 214, 0.35) 0%, transparent 70%),
+        linear-gradient(160deg, var(--royal-dark) 0%, var(--royal) 50%, var(--royal-dark) 100%);
+      border-radius: 25px 25px 0 0;
+      border-bottom: 4px solid var(--burgundy);
+      overflow: hidden;
+    }
+    .invite-banner::before, .invite-banner::after {
+      content: ""; position: absolute; pointer-events: none; z-index: 1;
+    }
+    .invite-banner::before { inset: 4cqw; border: 1px solid rgba(232, 214, 180, 0.75); border-radius: 18px 18px 4px 4px; }
+    .invite-banner::after  { inset: 5.4cqw; border: 1px solid rgba(232, 214, 180, 0.35); border-radius: 14px 14px 3px 3px; }
+    .invite-corner {
+      position: absolute; width: 9cqw; height: 9cqw; z-index: 2; pointer-events: none;
+    }
+    .invite-corner.tl { top: 3.55cqw; left: 3.55cqw; }
+    .invite-corner.tr { top: 3.55cqw; right: 3.55cqw; transform: scaleX(-1); }
+    .invite-corner.bl { bottom: 3.55cqw; left: 3.55cqw; transform: scaleY(-1); }
+    .invite-corner.br { bottom: 3.55cqw; right: 3.55cqw; transform: scale(-1, -1); }
+    .invite-text {
+      position: relative; z-index: 3;
+      padding: 11cqw 8cqw 10cqw;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; color: #ffffff;
+    }
+    .invite-crest {
+      display: block; width: 11cqw; height: auto; margin: 0 auto 2.4cqw;
+    }
+    .invite-crest circle { stroke: #e8d6b4; fill: none; }
+    .invite-eyebrow {
+      font-family: 'Cinzel', serif; font-weight: 600;
+      font-size: 2.6cqw; letter-spacing: 0.34em; text-indent: 0.34em;
+      text-transform: uppercase; color: #e8d6b4;
+      margin-bottom: 1.6cqw;
+    }
+    .invite-couple { display: flex; flex-direction: column; align-items: center; }
+    .invite-couple-line {
+      font-family: 'Pinyon Script', cursive; font-weight: 400;
+      font-size: 12cqw; line-height: 1;
+      color: #ffffff; white-space: nowrap;
+      padding: 0.08em 0.3em 0.14em;
+    }
+    /* tight spacing between the names and the ampersand */
+    .invite-couple-line.invite-amp {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 7.5cqw; line-height: 1; font-weight: 500;
+      color: #e8d6b4; margin: -2.2cqw 0 -2.6cqw; padding: 0;
+    }
+    .invite-date {
+      display: inline-flex; align-items: center; gap: 1.6cqw;
+      font-family: 'Cinzel', serif; font-weight: 600;
+      font-size: 2.8cqw; letter-spacing: 0.24em; text-indent: 0.24em;
+      text-transform: uppercase; color: #e8d6b4;
+      margin-top: 2.6cqw; white-space: nowrap;
+    }
+    .invite-date::before, .invite-date::after {
+      content: ""; width: 4cqw; height: 1px; background: #e8d6b4;
+    }
+
+    /* ================= STATIONERY ================= */
+    .card {
+      background: linear-gradient(180deg, var(--ivory) 0%, #fcf7ef 100%);
+      border-radius: 0 0 25px 25px;
+      position: relative; overflow: hidden; color: var(--ink);
+    }
+    .card::after {
+      content: ""; position: absolute; inset: 12px;
+      border: 1px solid var(--line); border-radius: 17px;
+      pointer-events: none; z-index: 1;
+    }
+
+    .heart-rule {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin: 0 auto 16px;
+    }
+    .heart-rule span { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--champagne), transparent); }
+    .rule-floret { width: 30px; height: 20px; flex-shrink: 0; }
+    .beat-heart {
+      font-style: normal; display: inline-block; line-height: 1;
+      color: var(--burgundy); font-size: 14px;
+      animation: heartbeat 1.6s ease-in-out infinite; transform-origin: center;
+    }
+    @keyframes heartbeat {
+      0%, 45%, 100% { transform: scale(1); }
+      12% { transform: scale(1.28); } 22% { transform: scale(0.95); } 32% { transform: scale(1.18); }
+    }
+
+    .card-header { padding: 44px 50px 14px; text-align: center; position: relative; z-index: 2; }
+    .header-title {
+      font-family: 'Cinzel', serif; font-size: 26px; font-weight: 600;
+      letter-spacing: 0.42em; text-indent: 0.42em;
+      color: var(--burgundy); display: block; margin-bottom: 12px;
+    }
+    .header-subtitle {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 17.5px; color: var(--ink-muted); line-height: 1.7;
+      max-width: 390px; margin: 0 auto;
+    }
+
+    /* ================= FORM ================= */
+    .form-body { padding: 24px 50px 0; position: relative; z-index: 2; }
+    .field-group { margin-bottom: 26px; }
+    .field-label {
+      display: block; font-family: 'Cinzel', serif;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--burgundy); margin-bottom: 10px;
+    }
+    .field-input {
+      width: 100%; padding: 13px 4px; background: transparent; border: none;
+      border-bottom: 1.5px solid rgba(110, 20, 38, 0.25); color: var(--ink);
+      font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 400;
+      letter-spacing: 0.03em; outline: none;
+      transition: border-color .35s var(--ease-luxe), box-shadow .35s var(--ease-luxe);
+      -webkit-appearance: none; appearance: none; border-radius: 0;
+    }
+    .field-input::placeholder { font-size: 11.5px; color: rgba(110, 20, 38, 0.45); font-weight: 300; }
+    .field-input:focus { border-bottom-color: var(--burgundy); box-shadow: 0 8px 16px -12px rgba(110, 20, 38, 0.55); }
+    .field-input:disabled { -webkit-text-fill-color: var(--ink); color: var(--ink); opacity: 0.75; cursor: not-allowed; }
+    textarea.field-input {
+      resize: vertical; min-height: 88px; line-height: 1.65;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px;
+      border: 1px solid rgba(110, 20, 38, 0.28); border-radius: 10px;
+      padding: 14px 16px; background: #ffffff; margin-top: 6px;
+    }
+    textarea.field-input:focus { border-color: var(--burgundy); }
+
+    .status-bar {
+      display: flex; align-items: center; gap: 9px;
+      padding: 10px 4px 4px; font-size: 12px; min-height: 28px;
+      color: var(--ink-muted); transition: color .3s ease;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--champagne); }
+    .status-bar.ready .status-dot { background: var(--champagne); }
+    .status-bar.searching, .status-bar.suggest { color: var(--burgundy-soft); }
+    .status-bar.searching .status-dot, .status-bar.suggest .status-dot { background: var(--burgundy-soft); box-shadow: 0 0 8px rgba(139, 42, 62, 0.5); }
+    .status-bar.found { color: var(--burgundy-deep); font-weight: 500; }
+    .status-bar.found .status-dot { background: var(--burgundy); }
+    .status-bar.not-found { color: #a3363f; }
+    .status-bar.not-found .status-dot { background: #c2505a; }
+    .status-bar.error, .status-bar.duplicate { color: #8a5a2e; }
+    .status-bar.error .status-dot, .status-bar.duplicate .status-dot { background: var(--champagne); }
+
+    .suggest-box { display: none; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .suggest-box.visible { display: flex; animation: suggestIn .45s var(--ease-luxe) both; }
+    @keyframes suggestIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .suggest-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; min-height: 48px; padding: 10px 16px; text-align: left; cursor: pointer;
+      background: #ffffff; border: 1px solid rgba(110, 20, 38, 0.3); border-radius: 10px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink);
+      transition: background .3s ease, border-color .3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .suggest-btn:hover { background: var(--wine-mist); border-color: var(--burgundy); }
+    .suggest-btn:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+    .suggest-name { word-break: break-word; }
+    .suggest-go { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--burgundy-soft); white-space: nowrap; flex-shrink: 0; }
+    @media (max-width: 390px) { .suggest-go { display: none; } }
+
+    /* ================= SEAT PLAQUE (royal blue velvet) ================= */
+    .seat-panel {
+      background:
+        radial-gradient(ellipse 70% 120% at 50% 0%, rgba(93, 128, 214, 0.35) 0%, transparent 70%),
+        linear-gradient(135deg, var(--royal-dark) 0%, var(--royal) 50%, var(--royal-dark) 100%);
+      padding: 30px 40px 24px; text-align: center;
+      position: relative; z-index: 2; margin-top: 20px;
+      border-top: 1px solid var(--champagne); border-bottom: 3px solid var(--burgundy);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35); overflow: hidden;
+    }
+    .seat-panel::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 245, 228, 0.14) 50%, transparent 100%);
+      transform: skewX(-18deg); animation: plaqueSheen 5.5s ease-in-out infinite;
+    }
+    @keyframes plaqueSheen { 0% { transform: translateX(0) skewX(-18deg); } 55%, 100% { transform: translateX(420%) skewX(-18deg); } }
+    .seat-panel-label {
+      font-family: 'Cinzel', serif; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.36em; text-indent: 0.36em; text-transform: uppercase;
+      color: var(--champagne-light); margin-bottom: 8px;
+    }
+    .seat-number {
+      font-family: 'Cinzel', serif; font-weight: 500;
+      font-size: clamp(52px, 13vw, 66px); line-height: 1; color: var(--ivory);
+      background: linear-gradient(120deg, #e8d6b4 0%, #fffdf8 30%, #c9a978 55%, #fffdf8 80%, #e8d6b4 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      animation: goldShine 4s linear infinite;
+    }
+    @keyframes goldShine { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+    .seat-sublabel {
+      font-size: 11px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ivory-warm); margin-top: 6px; opacity: 0.85;
+    }
+
+    /* ================= GUESTS & TOGGLES ================= */
+    .guest-section { padding: 0 50px; margin-top: 28px; position: relative; z-index: 2; }
+    #guestHint { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14.5px; color: var(--ink-muted); margin: -4px 0 16px; }
+    .guest-field-row {
+      display: flex; align-items: flex-end; gap: 14px;
+      overflow: hidden; max-height: 0; opacity: 0;
+      transition: max-height .45s var(--ease-luxe), opacity .35s ease, margin .35s ease;
+      margin-bottom: 0; padding-bottom: 4px;
+    }
+    .guest-field-row.show { max-height: 80px; opacity: 1; margin-bottom: 14px; }
+    .guest-num {
+      font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600;
+      color: var(--royal); min-width: 22px; text-align: right;
+      flex-shrink: 0; padding-bottom: 12px;
+    }
+    .guest-field-row.not-attending .field-input { text-decoration: line-through; opacity: 0.45; }
+
+    .guest-input-wrap { position: relative; flex: 1; min-width: 0; }
+    .name-marquee {
+      display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 1.5px;
+      padding: 13px 4px; overflow: hidden; white-space: nowrap; pointer-events: none;
+      font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 400;
+      letter-spacing: 0.03em; line-height: normal; color: var(--ink);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+    }
+    .name-marquee-track { display: inline-block; white-space: nowrap; will-change: transform; animation: nameMarquee var(--mq-dur, 10s) linear infinite; }
+    .name-marquee-track span { display: inline-block; padding-right: 48px; }
+    @keyframes nameMarquee { 0%, 12% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .guest-input-wrap.marquee-on .name-marquee { display: block; opacity: 0.75; }
+    .guest-input-wrap.marquee-on .field-input { color: transparent; -webkit-text-fill-color: transparent; }
+    .guest-input-wrap.marquee-on .field-input:not(:disabled) ~ .name-marquee { opacity: 1; }
+    .guest-field-row.not-attending .guest-input-wrap.marquee-on .field-input ~ .name-marquee { text-decoration: line-through; opacity: 0.45; }
+
+    .attend-toggle { display: flex; align-items: center; gap: 9px; flex-shrink: 0; cursor: pointer; padding-bottom: 11px; user-select: none; }
+    .attend-toggle input[type="checkbox"] { display: none; }
+    .toggle-track {
+      width: 40px; height: 20px; border-radius: 20px;
+      background: rgba(110, 20, 38, 0.06); border: 1px solid rgba(110, 20, 38, 0.35);
+      position: relative; transition: background .35s var(--ease-luxe), border-color .35s var(--ease-luxe); flex-shrink: 0;
+    }
+    .toggle-thumb {
+      position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 1px 4px rgba(74, 10, 23, 0.35);
+      transition: transform .35s var(--ease-luxe), background .35s var(--ease-luxe);
+    }
+    .attend-toggle input:checked + .toggle-track { background: var(--burgundy); border-color: var(--burgundy); }
+    .attend-toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(20px); background: var(--ivory-deep); }
+    .toggle-label {
+      font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-subtle); white-space: nowrap; min-width: 82px; transition: color .3s ease;
+    }
+    .attend-toggle input:checked ~ .toggle-label { color: var(--burgundy); }
+
+    /* ================= MESSAGE & SUBMIT ================= */
+    .message-section { padding: 0 50px; margin-top: 14px; position: relative; z-index: 2; }
+    .btn-wrap { padding: 28px 50px 0; position: relative; z-index: 2; }
+    .btn-submit {
+      display: block; width: 100%; padding: 18px 28px;
+      background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy) 100%);
+      border: 1px solid var(--burgundy); cursor: pointer; border-radius: 10px;
+      font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.36em; text-indent: 0.36em; text-transform: uppercase;
+      color: var(--ivory); position: relative; overflow: hidden;
+      box-shadow: 0 12px 28px -12px rgba(74, 10, 23, 0.6);
+      transition: transform .4s var(--ease-luxe), box-shadow .4s var(--ease-luxe), border-color .4s ease;
+    }
+    .btn-submit::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 245, 228, 0.22), transparent);
+      transform: translateX(-100%); transition: transform .8s ease;
+    }
+    .btn-submit:hover:not(:disabled)::after { transform: translateX(100%); }
+    .btn-submit:hover:not(:disabled) { border-color: var(--champagne); transform: translateY(-1.5px); box-shadow: 0 16px 32px -12px rgba(74, 10, 23, 0.65); }
+    .btn-submit:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; transform: none; }
+    .btn-spinner {
+      display: none; width: 13px; height: 13px;
+      border: 1.5px solid rgba(255, 245, 228, 0.3); border-top-color: var(--ivory);
+      border-radius: 50%; animation: spin .8s linear infinite;
+      margin-right: 10px; vertical-align: middle;
+    }
+    .btn-submit.loading .btn-spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ================= DEADLINE & NOTES ================= */
+    .deadline-notice { padding: 0 50px; margin-top: 32px; text-align: center; position: relative; z-index: 2; }
+    .deadline-box {
+      display: inline-block; padding: 14px 28px; border-radius: 10px;
+      background: rgba(29, 63, 154, 0.06); border: 1px solid rgba(29, 63, 154, 0.35);
+    }
+    .deadline-box p { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--royal-deep); line-height: 1.7; }
+    .deadline-box p strong { color: var(--burgundy); font-weight: 600; letter-spacing: 0.16em; font-size: 12px; }
+
+    .note-section { padding: 30px 50px 48px; text-align: center; position: relative; z-index: 2; }
+    .note-section .heart-rule { margin-bottom: 24px; }
+    .note-section p {
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px;
+      line-height: 1.85; color: var(--ink-muted); margin-bottom: 12px;
+    }
+    .note-section p strong { color: var(--burgundy); font-weight: 600; font-style: normal; }
+    .sign-off {
+      font-family: 'Pinyon Script', cursive; font-size: clamp(30px, 8vw, 42px);
+      display: inline-block; margin-top: 18px; white-space: nowrap; line-height: 1.15;
+      padding: 0.1em 0.3em 0.2em; color: var(--burgundy);
+    }
+    .sign-off-date {
+      font-family: 'Cinzel', serif; font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.34em; text-indent: 0.34em; color: var(--royal); display: block; margin-top: 4px;
+    }
+
+    .page-footer { margin-top: 30px; text-align: center; position: relative; z-index: 3; }
+    .page-footer p { font-size: 10px; color: rgba(20, 48, 122, 0.55); letter-spacing: 0.32em; text-transform: uppercase; }
+
+    /* ================= THANK-YOU MODAL ================= */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(12, 29, 79, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 500; padding: 24px; opacity: 0; pointer-events: none;
+      transition: opacity .4s var(--ease-luxe);
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .modal {
+      width: 100%; max-width: 470px; transform: scale(0.94) translateY(18px);
+      transition: transform .45s var(--ease-luxe);
+      background: #ffffff; border: 1px solid var(--burgundy); border-radius: 20px; overflow: hidden;
+      max-height: 90vh; display: flex; flex-direction: column;
+      box-shadow: 0 35px 90px rgba(12, 29, 79, 0.45);
+    }
+    .modal-overlay.active .modal { transform: none; }
+    .modal-accent { height: 5px; background: linear-gradient(90deg, var(--royal-deep), var(--champagne), var(--burgundy)); flex-shrink: 0; }
+    .modal-scroll { overflow-y: auto; }
+    .modal-header {
+      padding: 34px 30px 20px; text-align: center; border-bottom: 1px solid var(--line-soft);
+      background: radial-gradient(circle at 50% 0%, var(--ivory-warm) 0%, #ffffff 80%);
+    }
+    .modal-icon { display: block; font-size: 24px; margin: 0 auto 6px; }
+    .modal-names { font-family: 'Pinyon Script', cursive; font-size: 40px; color: var(--burgundy); line-height: 1.1; }
+    .modal-tagline { font-family: 'Cinzel', serif; font-size: 9px; font-weight: 600; letter-spacing: 0.32em; color: var(--royal); margin-top: 6px; display: block; text-transform: uppercase; }
+    .modal-body { padding: 26px 32px 34px; text-align: center; }
+    .modal-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 10px; }
+    .modal-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 24px; }
+    .summary-card { background: var(--ivory); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; text-align: left; margin-bottom: 24px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { font-family: 'Cinzel', serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--royal); flex-shrink: 0; }
+    .summary-value { font-size: 12.5px; font-weight: 500; color: var(--ink); text-align: right; }
+    .summary-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .summary-badge.accept { background: rgba(110, 20, 38, 0.08); color: var(--burgundy); border: 1px solid rgba(110, 20, 38, 0.3); }
+    .summary-badge.decline { background: rgba(29, 63, 154, 0.07); color: var(--royal-deep); border: 1px solid rgba(29, 63, 154, 0.3); }
+    .summary-names { list-style: none; text-align: right; }
+    .summary-names li { font-size: 12.5px; color: var(--ink); line-height: 1.6; }
+    .summary-note { text-align: left; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--ink-muted); font-size: 14.5px; line-height: 1.6; }
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-modal-close {
+      display: inline-flex; align-items: center; justify-content: center; flex: 1;
+      padding: 15px 24px; border-radius: 10px; border: 1px solid var(--burgundy); cursor: pointer;
+      font-family: 'Cinzel', serif; font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+      background: var(--burgundy); color: var(--ivory); transition: background .35s var(--ease-luxe);
+    }
+    .btn-modal-close:hover { background: var(--burgundy-deep); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 580px) {
+      body { padding: 28px 14px 56px; background-attachment: scroll; }
+      .card-header, .form-body, .btn-wrap, .note-section, .seat-panel,
+      .guest-section, .deadline-notice, .message-section { padding-left: 24px; padding-right: 24px; }
+      .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+    }
+    @media (max-width: 390px) {
+      .card-header, .form-body, .btn-wrap, .note-section, .seat-panel,
+      .guest-section, .deadline-notice, .message-section { padding-left: 18px; padding-right: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .twinkle-layer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DECORATIVE LAYER (click-through) -->
+  <div class="twinkle-layer" id="twinkleLayer" aria-hidden="true"></div>
+
+  <div class="card-wrap">
+    <div class="card-outer-frame">
+
+      <!-- CARD HEADER: royal blue, champagne frame, burgundy band -->
+      <div class="invite-banner">
+        <svg class="invite-corner tl" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
+        <svg class="invite-corner tr" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
+        <svg class="invite-corner bl" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
+        <svg class="invite-corner br" aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="#e8d6b4" stroke-width="1" stroke-linecap="round"><path d="M2 38 V10 Q2 2 10 2 H38"/><path d="M8 30 Q8 8 30 8"/><path d="M8 8 C14 8 16 12 13 15 C11 17 8 15 9 12"/></g><circle cx="8" cy="8" r="2" fill="#6e1426" stroke="#e8d6b4" stroke-width=".6"/></svg>
+        <div class="invite-text">
+          <svg class="invite-crest" aria-hidden="true" viewBox="0 0 60 30"><g fill="none" stroke="#e8d6b4" stroke-width="1.2"><circle cx="24" cy="18" r="9"/><circle cx="36" cy="18" r="9"/></g><path d="M30 2 C27 5 27 8 30 10 C33 8 33 5 30 2 Z" fill="#a3263f"/><path d="M30 10 C24 9 21 6 20 3 C24 3 28 5 30 10 Z M30 10 C36 9 39 6 40 3 C36 3 32 5 30 10 Z" fill="#e8d6b4" opacity=".85"/></svg>
+          <span class="invite-eyebrow">The Wedding of</span>
+          <div class="invite-couple">
+            <span class="invite-couple-line">Paul</span>
+            <span class="invite-couple-line invite-amp">&amp;</span>
+            <span class="invite-couple-line">Marj</span>
+          </div>
+          <span class="invite-date">May 6, 2027</span>
+        </div>
+        <div class="banner-sparkles" id="bannerSparkles" aria-hidden="true"></div>
+      </div>
+
+      <div class="card">
+
+        <!-- HEADER -->
+        <div class="card-header">
+          <span class="header-title">RSVP</span>
+          <div class="heart-rule" aria-hidden="true"><span></span><svg class="rule-floret" aria-hidden="true" viewBox="-15 -10 30 20"><path d="M-3 1 C-8 -5 -13 -4 -14 0 C-10 1 -6 3 -3 1 Z" fill="#1d3f9a"/><path d="M3 1 C8 -5 13 -4 14 0 C10 1 6 3 3 1 Z" fill="#1d3f9a"/><circle r="5.2" fill="#6e1426"/><path d="M-2.6 -0.6 A2.8 2.4 0 1 1 1.8 2" fill="none" stroke="#c48590" stroke-width="1"/><circle r="1.2" fill="#3a0610"/></svg><span></span></div>
+          <p class="header-subtitle">
+            The honour of your presence is requested.<br>
+            Kindly confirm your attendance by completing the form below.
+          </p>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-body">
+          <div class="field-group">
+            <label class="field-label" for="guestSearch">Guest Full Name</label>
+            <input type="text" id="guestSearch" class="field-input"
+              placeholder="Enter your First and Last Name."
+              autocomplete="off" spellcheck="false" />
+            <div class="status-bar ready" id="statusBar">
+              <div class="status-dot"></div>
+              <span id="statusText">Enter your name above to continue</span>
+            </div>
+            <div class="suggest-box" id="suggestBox" role="list"></div>
+          </div>
+        </div>
+
+        <!-- SEAT + GUESTS -->
+        <div id="seatPanel" style="display:none;">
+          <div class="seat-panel">
+            <div class="seat-panel-label">Reserved in your honour</div>
+            <div class="seat-number" id="seatNumber">&#8212;</div>
+            <div class="seat-sublabel">guests included in the invitation</div>
+          </div>
+          <div class="guest-section">
+            <div class="field-group" style="margin-top:22px;">
+              <label class="field-label">Confirm Attendance</label>
+              <p id="guestHint">Toggle each name below to mark who will be attending.</p>
+              <div id="guestFields"></div>
+            </div>
+          </div>
+
+          <!-- MESSAGE TO THE COUPLE -->
+          <div class="message-section">
+            <div class="field-group" style="margin-top:6px; margin-bottom:8px;">
+              <label class="field-label" for="messageToCouple">Message to the Couple</label>
+              <textarea id="messageToCouple" class="field-input" placeholder="Share your well-wishes for Paul & Marj (optional)"></textarea>
+            </div>
+          </div>
+
+          <div class="btn-wrap">
+            <button class="btn-submit" id="submitBtn" onclick="submitRSVP()" disabled>
+              <span class="btn-spinner"></span>
+              <span id="submitBtnText">Confirm Response</span>
+            </button>
+          </div>
+        </div>
+        <br>
+        <!-- RSVP DEADLINE NOTICE -->
+        <div class="deadline-notice">
+          <div class="deadline-box">
+            <p>Kindly submit your RSVP before <strong><br>March 1, 2027</strong></p>
+          </div>
+        </div>
+        <br>
+        <!-- NOTES -->
+        <div class="note-section">
+          <div class="heart-rule" aria-hidden="true"><span></span><svg class="rule-floret" aria-hidden="true" viewBox="-15 -10 30 20"><path d="M-3 1 C-8 -5 -13 -4 -14 0 C-10 1 -6 3 -3 1 Z" fill="#1d3f9a"/><path d="M3 1 C8 -5 13 -4 14 0 C10 1 6 3 3 1 Z" fill="#1d3f9a"/><circle r="5.2" fill="#6e1426"/><path d="M-2.6 -0.6 A2.8 2.4 0 1 1 1.8 2" fill="none" stroke="#c48590" stroke-width="1"/><circle r="1.2" fill="#3a0610"/></svg><span></span></div>
+          <p>Only guests with <strong>CONFIRMED RSVPs</strong> will be accommodated at the celebration. We respectfully ask that attendance be limited to the invited guests whose names appear on the invitation.</p>
+          <p><strong>STRICTLY NO PLUS ONES.</strong><br>Thank you for your kind understanding.</p>
+          <span class="sign-off">Paul &amp; Marj</span>
+          <span class="sign-off-date">MAY 6 &middot; 2027</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer"><p>with love &amp; gratitude</p></div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+      <div class="modal-accent"></div>
+      <div class="modal-scroll">
+        <div class="modal-header">
+          <span class="modal-icon beat-heart" aria-hidden="true">&#9829;</span>
+          <div class="modal-names">Paul &amp; Marj</div>
+          <span class="modal-tagline">with love &amp; gratitude &middot; 05.06.2027</span>
+        </div>
+        <div class="modal-body">
+          <h2 class="modal-title">Thank You</h2>
+          <p class="modal-message" id="modalMessage">
+            Your response has been received.<br>
+            We are excited to celebrate our special day with you.
+          </p>
+
+          <div class="summary-card" id="summaryCard">
+            <!-- populated by JS -->
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-modal-close" onclick="closeModal()">Back to RSVP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================================================================
+       DECORATIVE ANIMATIONS — TWINKLES (DESIGN ONLY)
+    ================================================================ */
+    (function(){
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+
+      function rand(a, b){ return a + Math.random() * (b - a); }
+
+      // Background twinkles (behind the card)
+      var twinkleLayer = document.getElementById('twinkleLayer');
+      var isMobile = window.innerWidth <= 768;
+      var bgCount = isMobile ? 12 : 26, bannerCount = isMobile ? 5 : 9;
+      for (var t = 0; t < bgCount; t++) {
+        var s = document.createElement('span');
+        s.className = 'twinkle';
+        s.style.left = rand(0, 100) + '%';
+        s.style.top = rand(0, 100) + '%';
+        s.style.setProperty('--s', rand(6, 14).toFixed(1) + 'px');
+        s.style.setProperty('--t', rand(2.4, 4.6).toFixed(2) + 's');
+        s.style.setProperty('--d', (-rand(0, 4.6)).toFixed(2) + 's');
+        twinkleLayer.appendChild(s);
+      }
+
+      // Sparkles over the names in the banner
+      var bannerSparkles = document.getElementById('bannerSparkles');
+      for (var b = 0; b < bannerCount; b++) {
+        var sp = document.createElement('span');
+        sp.className = 'twinkle';
+        sp.style.left = rand(4, 96) + '%';
+        sp.style.top = rand(8, 90) + '%';
+        sp.style.setProperty('--s', rand(5, 11).toFixed(1) + 'px');
+        sp.style.setProperty('--t', rand(2, 3.8).toFixed(2) + 's');
+        sp.style.setProperty('--d', (-rand(0, 3.8)).toFixed(2) + 's');
+        bannerSparkles.appendChild(sp);
+      }
+    })();
+
+    /* ================================================================
+       RSVP FORM — Vercel + Neon (POST /api/rpc replaces google.script.run)
+    ================================================================ */
+    function rpc(fnName){
+      var args = Array.prototype.slice.call(arguments, 1);
+      return fetch('/api/rpc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fn: fnName, args: args }) })
+        .then(function(res){
+          return res.json().catch(function(){ return null; }).then(function(data){
+            if (!res.ok) { var e = new Error((data && data.message) || ('HTTP ' + res.status)); e.setup = !!(data && data.setupError); throw e; }
+            return data;
+          });
+        });
+    }
+    var currentGuest=null, debounceTimer=null, MAX_GUESTS=20;
+    var searchInput=document.getElementById('guestSearch');
+    var statusBar=document.getElementById('statusBar');
+    var statusText=document.getElementById('statusText');
+    var seatPanel=document.getElementById('seatPanel');
+    var seatNumber=document.getElementById('seatNumber');
+    var submitBtn=document.getElementById('submitBtn');
+    var submitBtnTxt=document.getElementById('submitBtnText');
+    var messageToCouple=document.getElementById('messageToCouple');
+    var guestHint=document.getElementById('guestHint');
+    var suggestBox=document.getElementById('suggestBox');
+    var searchSeq=0;
+
+    function showSuggestions(list){
+      suggestBox.innerHTML='';
+      list.forEach(function(name){
+        var btn=document.createElement('button');
+        btn.type='button'; btn.className='suggest-btn'; btn.setAttribute('role','listitem');
+        btn.innerHTML='<span class="suggest-name">'+escapeHtml(name)+'</span><span class="suggest-go">This is me &rsaquo;</span>';
+        btn.addEventListener('click',function(){ pickSuggestion(name); });
+        suggestBox.appendChild(btn);
+      });
+      suggestBox.classList.add('visible');
+    }
+    function hideSuggestions(){ suggestBox.classList.remove('visible'); suggestBox.innerHTML=''; }
+    function pickSuggestion(name){
+      clearTimeout(debounceTimer);
+      searchInput.value=name; hideSuggestions(); hideRSVP();
+      setStatus('searching','Opening your invitation…');
+      doSearch(name);
+    }
+
+    function setStatus(t,m){ statusBar.className='status-bar '+t; statusText.textContent=m; }
+
+    function buildGuestFields(seat, mode, companions){
+      var wrap = document.getElementById('guestFields');
+      var html = '';
+      for (var i = 1; i <= seat; i++) {
+        var isMain = i === 1;
+        var prefill = isMain ? currentGuest.name : (companions[i-2] || '');
+        var locked = !isMain && mode === 'Fixed';
+        html += '<div class="guest-field-row show" id="guestRow' + i + '">' +
+          '<span class="guest-num">' + i + '.</span>' +
+          '<div class="guest-input-wrap"><input type="text" id="guest' + i + '" class="field-input" value="' + escapeHtml(prefill) + '" placeholder="' + (isMain ? 'Main Guest' : 'Guest ' + i) + '" ' + (isMain || locked ? 'disabled' : '') + ' /><span class="name-marquee" aria-hidden="true"><span class="name-marquee-track"></span></span></div>' +
+          '<label class="attend-toggle" title="Toggle attendance">' +
+            '<input type="checkbox" id="guestAttend' + i + '" checked onchange="toggleGuestAttendance(' + i + ')" />' +
+            '<span class="toggle-track"><span class="toggle-thumb"></span></span>' +
+            '<span class="toggle-label" id="guestAttendLabel' + i + '">Joyfully Accepts</span>' +
+          '</label>' +
+        '</div>';
+      }
+      wrap.innerHTML = html;
+      setupNameMarquees();
+      guestHint.textContent = mode === 'Fixed'
+        ? 'These names were reserved for your party — toggle who will be attending.'
+        : 'Confirm or edit each name, and toggle who will be attending.';
+    }
+
+    /* ---------- Marquee scroll for long names on mobile (design only) ---------- */
+    var mqCanvas = document.createElement('canvas').getContext('2d');
+    var mqMobile = window.matchMedia('(max-width: 580px)');
+    var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function refreshNameMarquee(inp){
+      var box = inp.parentNode;
+      if (!box || !box.classList.contains('guest-input-wrap')) return;
+      var track = box.querySelector('.name-marquee-track');
+      var text = inp.value;
+      box.classList.remove('marquee-on');
+      if (!text || !mqMobile.matches || mqReduce.matches || document.activeElement === inp) return;
+      var cs = getComputedStyle(inp);
+      mqCanvas.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var textW = mqCanvas.measureText(text).width + text.length * parseFloat(cs.fontSize) * 0.03;
+      var avail = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (textW <= avail) return;
+      track.innerHTML = '';
+      for (var k = 0; k < 2; k++) { var s = document.createElement('span'); s.textContent = text; track.appendChild(s); }
+      track.style.setProperty('--mq-dur', Math.max(7, (textW + 48) / 32).toFixed(1) + 's');
+      box.classList.add('marquee-on');
+    }
+
+    // Re-check whenever an input's width changes (panel shown, toggle label swaps, rotation)
+    var mqObserver = window.ResizeObserver ? new ResizeObserver(function(entries){
+      for (var k = 0; k < entries.length; k++) refreshNameMarquee(entries[k].target);
+    }) : null;
+
+    function setupNameMarquees(){
+      var inputs = document.querySelectorAll('#guestFields .guest-input-wrap .field-input');
+      for (var k = 0; k < inputs.length; k++) {
+        (function(inp){
+          if (!inp.dataset.mqBound) {
+            inp.dataset.mqBound = '1';
+            if (mqObserver) mqObserver.observe(inp);
+            inp.addEventListener('focus', function(){ inp.parentNode.classList.remove('marquee-on'); });
+            inp.addEventListener('blur', function(){ refreshNameMarquee(inp); });
+          }
+          refreshNameMarquee(inp);
+        })(inputs[k]);
+      }
+    }
+
+    var mqResizeTimer = null;
+    window.addEventListener('resize', function(){ clearTimeout(mqResizeTimer); mqResizeTimer = setTimeout(setupNameMarquees, 200); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setupNameMarquees);
+
+    function toggleGuestAttendance(i){
+      var cb=document.getElementById('guestAttend'+i);
+      var row=document.getElementById('guestRow'+i);
+      var lbl=document.getElementById('guestAttendLabel'+i);
+      if(!cb||!row) return;
+      if(cb.checked){ row.classList.remove('not-attending'); if(lbl) lbl.textContent='Joyfully Accepts'; }
+      else { row.classList.add('not-attending'); if(lbl) lbl.textContent='Regretfully Declines'; }
+    }
+
+    function showRSVP(d){
+      currentGuest=d; seatNumber.textContent=d.seat;
+      buildGuestFields(d.seat, d.mode, d.guests || []);
+      seatPanel.style.display='block';
+      messageToCouple.value='';
+      submitBtn.disabled=false;
+    }
+    function hideRSVP(){
+      seatPanel.style.display='none';
+      currentGuest=null; seatNumber.textContent='—';
+      document.getElementById('guestFields').innerHTML='';
+      messageToCouple.value='';
+      submitBtn.disabled=true;
+    }
+
+    searchInput.addEventListener('input',function(){
+      var v=this.value.trim(); clearTimeout(debounceTimer); hideRSVP(); hideSuggestions(); searchSeq++;
+      if(!v){ setStatus('ready','Enter your name above to continue'); return; }
+      setStatus('searching','Searching guest registry…');
+      debounceTimer=setTimeout(function(){ doSearch(v); },500);
+    });
+
+    function doSearch(name){
+      var seq=++searchSeq;
+      rpc('getGuestData', name)
+        .then(function(res){ if(seq===searchSeq) handleGuestResult(res); })
+        .catch(function(err){
+          if(seq!==searchSeq) return;
+          console.error('RSVP:',err);
+          setStatus('error', err.setup ? 'The RSVP is still being set up. Please try again later.' : 'Server error. Please refresh and try again.');
+        });
+    }
+
+    function lockRsvpClosed(){
+      hideRSVP();
+      searchInput.disabled = true;
+      searchInput.placeholder = 'RSVP is currently closed';
+      setStatus('duplicate','RSVP submissions are currently closed. Please reach out to the couple directly.');
+    }
+
+    function handleGuestResult(result){
+      if(!result){ setStatus('not-found','No response from server. Please try again.'); hideRSVP(); return; }
+      if(result.rsvpClosed){ lockRsvpClosed(); return; }
+      if(!result.found && result.suggestions && result.suggestions.length){
+        setStatus('suggest', result.suggestions.length===1 ? 'Did you mean this name?' : 'Did you mean one of these names?');
+        hideRSVP(); showSuggestions(result.suggestions); return;
+      }
+      if(!result.found){ setStatus('not-found','Name not found in our guest registry. Please type your first and last name.'); hideRSVP(); return; }
+      if(result.alreadySubmitted){ setStatus('duplicate','RSVP already received — thank you, '+result.name+'!'); hideRSVP(); return; }
+      setStatus('found','Invitation found — welcome, '+result.name+'.'); showRSVP(result);
+    }
+
+    rpc('getRsvpStatus').then(function(status){ if (status && status.active === false) lockRsvpClosed(); }).catch(function(){});
+
+    function submitRSVP(){
+      if(!currentGuest) return;
+
+      var mainCb = document.getElementById('guestAttend1');
+      var mainStatus = (mainCb && mainCb.checked) ? 'Joyfully Accepts' : 'Regretfully Declines';
+
+      var payload = {
+        name: currentGuest.name,
+        mainStatus: mainStatus,
+        message: messageToCouple.value.trim()
+      };
+      for (var g = 2; g <= currentGuest.seat; g++) {
+        var inp = document.getElementById('guest' + g);
+        var cb = document.getElementById('guestAttend' + g);
+        var gName = inp ? inp.value.trim() : '';
+        payload['guest' + g] = gName;
+        payload['status' + g] = gName ? ((cb && cb.checked) ? 'Joyfully Accepts' : 'Regretfully Declines') : '';
+      }
+
+      submitBtn.disabled=true; submitBtn.classList.add('loading'); submitBtnTxt.textContent='Sending…';
+      rpc('submitForm', payload)
+        .then(function(res){
+          resetBtn();
+          if(res && res.success){ showModal(res.message, res.summary); }
+          else if (res && res.rsvpClosed) { lockRsvpClosed(); }
+          else { setStatus('duplicate', res ? res.message : 'Submission failed. Please try again.'); }
+        })
+        .catch(function(err){ console.error('RSVP submit:',err); resetBtn(); setStatus('error','Submission error. Please refresh and try again.'); });
+    }
+
+    function resetBtn(){ submitBtn.disabled=false; submitBtn.classList.remove('loading'); submitBtnTxt.textContent='Confirm Response'; }
+
+    function showModal(msg, summary){
+      document.getElementById('modalMessage').innerHTML = 'Your response has been received.<br>' + (msg || 'We are excited to celebrate our special day with you.');
+      summary = summary || {};
+
+      var isAccept = summary.attendance === 'Joyfully Accepts';
+      var badge = '<span class="summary-badge ' + (isAccept?'accept':'decline') + '">' + (isAccept?'Joyfully Accepts':'Regretfully Declines') + '</span>';
+
+      var namesHtml = '';
+      if (summary.guestNames && summary.guestNames.length) {
+        namesHtml = '<ul class="summary-names">' + summary.guestNames.map(function(n){ return '<li>' + escapeHtml(n) + '</li>'; }).join('') + '</ul>';
+      } else {
+        namesHtml = '<span class="summary-value">—</span>';
+      }
+
+      var rows =
+        '<div class="summary-row"><span class="summary-label">Guest</span><span class="summary-value">' + escapeHtml(summary.name||'') + '</span></div>' +
+        '<div class="summary-row"><span class="summary-label">Response</span>' + badge + '</div>' +
+        '<div class="summary-row"><span class="summary-label">Attending</span><span class="summary-value">' + (summary.seatCount||0) + '</span></div>' +
+        '<div class="summary-row"><span class="summary-label">Guest Name(s)</span>' + namesHtml + '</div>';
+
+      if (summary.message) {
+        rows += '<div class="summary-row" style="flex-direction:column;align-items:flex-start;gap:6px;"><span class="summary-label">Message</span><p class="summary-note">"' + escapeHtml(summary.message) + '"</p></div>';
+      }
+
+      document.getElementById('summaryCard').innerHTML = rows;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+    function escapeHtml(s){
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function closeModal(){
+      document.getElementById('modalOverlay').classList.remove('active');
+      hideRSVP(); hideSuggestions(); searchSeq++;
+      searchInput.value='';
+      setStatus('ready','Enter your name above to continue');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('modalOverlay').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+  </script>
+</body>
+</html>
